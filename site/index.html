@@ -5,16 +5,34 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Ankur Zilpelwar</title>
 <meta name="description" content="Apps by Ankur Zilpelwar: GTA Atlas, CapitalPulse, Stepwise and FormCoach.">
-<meta name="theme-color" content="#E4E7E1">
+<meta name="color-scheme" content="light dark">
+<meta name="theme-color" content="#E4E7E1" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#111714" media="(prefers-color-scheme: dark)">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wdth,wght@12..96,75..100,300..800&family=Instrument+Sans:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
 :root{
-  --fog:#E4E7E1; --ink:#17211C; --muted:#5E6862; --rule:#C9CFC7;
+  --fog:#E4E7E1; --ink:#17211C; --muted:#5E6862; --rule:#C9CFC7; --name2:#2F5E4E;
+  --atlas-bg:#EEF3EF; --atlas-lake:#CFE2E6; --atlas-label:#2D3D36; --atlas-accent:#0F6B5A; --atlas-lo:#DCE9E0;
+  --chip-bg:rgba(255,255,255,.75); --chip-fg:#2D3D36; --chip-line:rgba(23,33,28,.08); --atlas-scrim:rgba(238,243,239,.92);
+  --photos-bg:#EFECF4; --chat-bg:#E8EFF3; --bubble-a:#fff; --src-bg:#E8EFF3; --src-fg:#1F6E93;
   --display:"Bricolage Grotesque", ui-sans-serif, system-ui, sans-serif;
   --body:"Instrument Sans", ui-sans-serif, system-ui, sans-serif;
   --ease:cubic-bezier(.2,.7,.2,1);
+}
+@media (prefers-color-scheme: dark){
+  :root{
+    --fog:#111714; --ink:#E6ECE8; --muted:#97A39C; --rule:#2B3530; --name2:#7FC4A8;
+    --atlas-bg:#12201C; --atlas-lake:#122A31; --atlas-label:#CFE0D8; --atlas-accent:#3FD0A8; --atlas-lo:#1C3530;
+    --chip-bg:rgba(18,32,28,.78); --chip-fg:#CFE0D8; --chip-line:rgba(255,255,255,.08); --atlas-scrim:rgba(18,32,28,.94);
+    --photos-bg:#1C1A24; --chat-bg:#14212A; --bubble-a:#22323D; --src-bg:#14212A; --src-fg:#8FCBEA;
+  }
+  .card:hover{box-shadow:0 30px 60px -30px rgba(0,0,0,.8)}
+  .c-atlas .chip.on{color:#0B1A16}
+  .c-atlas,.c-photos,.c-chat{--go-fg:#111714}
+  .c-photos,.c-chat{--glow:rgba(255,255,255,.07)}
+  .c-atlas{--glow:rgba(63,208,168,.10)}
 }
 *{box-sizing:border-box;margin:0;padding:0}
 html{-webkit-font-smoothing:antialiased}
@@ -27,7 +45,7 @@ a{color:inherit}
 .hero h1{font-family:var(--display);font-weight:700;font-size:clamp(56px,9vw,128px);line-height:.88;letter-spacing:-.045em;font-variation-settings:"wdth" 80}
 .hero h1 span{display:block}
 .hero h1 .l{display:inline-block;opacity:0;transform:translateY(.35em);animation:rise .9s var(--ease) forwards}
-.hero h1 span:last-child{color:#2F5E4E}
+.hero h1 span:last-child{color:var(--name2)}
 @keyframes rise{to{opacity:1;transform:none}}
 .gh{display:inline-flex;align-items:center;gap:10px;font-size:15px;font-weight:500;text-decoration:none;
   padding:11px 18px 11px 14px;border-radius:99px;border:1.5px solid var(--rule);transition:all .3s var(--ease)}
@@ -69,21 +87,21 @@ a{color:inherit}
 /* =========================================================
    ATLAS — choropleth that re-ranks by priority
    ========================================================= */
-.c-atlas{background:#EEF3EF;color:var(--ink);--shadow:rgba(15,107,90,.5);--glow:rgba(15,107,90,.10); --go-bg:#0F6B5A;--go-fg:#fff}
+.c-atlas{background:var(--atlas-bg);color:var(--ink);--shadow:rgba(15,107,90,.5);--glow:rgba(15,107,90,.10); --go-bg:var(--atlas-accent);--go-fg:#fff}
 .c-atlas .stage svg{position:absolute;inset:0;width:100%;height:100%}
-.c-atlas .lake{fill:#CFE2E6}
-.c-atlas .hex{stroke:#EEF3EF;stroke-width:1.6;transition:fill .7s var(--ease)}
-.c-atlas .city-label{font:600 13px var(--body);fill:#2D3D36;opacity:.7}
+.c-atlas .lake{fill:var(--atlas-lake)}
+.c-atlas .hex{stroke:var(--atlas-bg);stroke-width:1.6;transition:fill .7s var(--ease)}
+.c-atlas .city-label{font:600 13px var(--body);fill:var(--atlas-label);opacity:.7}
 .c-atlas .pin{transition:transform .7s var(--ease)}
-.c-atlas .pin circle.ring{fill:none;stroke:#0F6B5A;stroke-width:2;transform-box:fill-box;transform-origin:center;animation:ring 2s ease-out infinite}
+.c-atlas .pin circle.ring{fill:none;stroke:var(--atlas-accent);stroke-width:2;transform-box:fill-box;transform-origin:center;animation:ring 2s ease-out infinite}
 @keyframes ring{from{transform:scale(.4);opacity:1}to{transform:scale(2.4);opacity:0}}
 .chips{position:absolute;top:24px;left:28px;z-index:2;display:flex;gap:8px;flex-wrap:wrap}
-.chip{font-size:13px;font-weight:500;padding:7px 13px;border-radius:99px;background:rgba(255,255,255,.75);backdrop-filter:blur(6px);
-  color:#2D3D36;border:1px solid rgba(23,33,28,.08);transition:all .4s var(--ease)}
-.chip.on{background:#0F6B5A;color:#fff;border-color:#0F6B5A}
-.legend{position:absolute;top:28px;right:28px;z-index:2;display:flex;align-items:center;gap:8px;font-size:12px;color:#3d4a44}
-.legend i{width:90px;height:8px;border-radius:4px;background:linear-gradient(90deg,#DCE9E0,#0F6B5A)}
-.c-atlas .info{background:linear-gradient(transparent,rgba(238,243,239,.92) 40%)}
+.chip{font-size:13px;font-weight:500;padding:7px 13px;border-radius:99px;background:var(--chip-bg);backdrop-filter:blur(6px);
+  color:var(--chip-fg);border:1px solid var(--chip-line);transition:all .4s var(--ease)}
+.chip.on{background:var(--atlas-accent);color:#fff;border-color:var(--atlas-accent)}
+.legend{position:absolute;top:28px;right:28px;z-index:2;display:flex;align-items:center;gap:8px;font-size:12px;color:var(--chip-fg)}
+.legend i{width:90px;height:8px;border-radius:4px;background:linear-gradient(90deg,var(--atlas-lo),var(--atlas-accent))}
+.c-atlas .info{background:linear-gradient(transparent,var(--atlas-scrim) 40%)}
 
 /* =========================================================
    CAPITALPULSE — currency switch + AI answer
@@ -166,8 +184,8 @@ a{color:inherit}
    PRIVATE — Photos & Chat
    ========================================================= */
 .c-photos,.c-chat{border-radius:24px; --go-bg:var(--ink);--go-fg:#fff;--glow:rgba(255,255,255,.4)}
-.c-photos{background:#EFECF4;color:var(--ink)}
-.c-chat{background:#E8EFF3;color:var(--ink)}
+.c-photos{background:var(--photos-bg);color:var(--ink)}
+.c-chat{background:var(--chat-bg);color:var(--ink)}
 .c-photos .info,.c-chat .info{padding:22px 24px;right:auto;width:55%;top:0;align-content:end}
 .c-photos .info h2,.c-chat .info h2{font-size:26px}
 .lock{width:14px;height:14px;opacity:.6}
@@ -180,10 +198,10 @@ a{color:inherit}
 .c-chat:hover .chatbox,.c-chat.is-active .chatbox{filter:none}
 .msg{font-size:13px;line-height:1.4;padding:9px 12px;border-radius:14px;max-width:92%}
 .msg.q{align-self:flex-end;background:#1F6E93;color:#fff;border-bottom-right-radius:4px;min-height:36px}
-.msg.a{align-self:flex-start;background:#fff;color:var(--ink);border-bottom-left-radius:4px;opacity:0;transform:translateY(6px);transition:all .45s var(--ease)}
+.msg.a{align-self:flex-start;background:var(--bubble-a);color:var(--ink);border-bottom-left-radius:4px;opacity:0;transform:translateY(6px);transition:all .45s var(--ease)}
 .msg.a.show{opacity:1;transform:none}
 .src{display:flex;gap:6px;margin-top:6px}
-.src span{font-size:11px;font-weight:600;padding:3px 8px;border-radius:6px;background:#E8EFF3;color:#1F6E93}
+.src span{font-size:11px;font-weight:600;padding:3px 8px;border-radius:6px;background:var(--src-bg);color:var(--src-fg)}
 .caret{display:inline-block;width:1.5px;height:1em;background:#fff;vertical-align:-2px;margin-left:1px;animation:blink 1s infinite}
 
 footer{margin:72px 0 40px;padding-top:22px;border-top:1px solid var(--rule);display:flex;justify-content:space-between;gap:16px;font-size:14px;color:var(--muted)}
@@ -443,7 +461,10 @@ document.querySelectorAll('.card').forEach(c => {
     (x, y) => -Math.cos(x / 120 - 1) + Math.sin(y / 80)
   ];
   const lerp = (a, b, t) => Math.round(a + (b - a) * t);
-  const col = t => `rgb(${lerp(220, 15, t)},${lerp(233, 107, t)},${lerp(224, 90, t)})`;
+  const darkMq = matchMedia('(prefers-color-scheme: dark)');
+  // light: pale mint → deep green; dark: dim green → bright mint
+  const ramp = () => darkMq.matches ? [[28, 53, 48], [63, 208, 168]] : [[220, 233, 224], [15, 107, 90]];
+  const col = t => { const [a, b] = ramp(); return `rgb(${lerp(a[0], b[0], t)},${lerp(a[1], b[1], t)},${lerp(a[2], b[2], t)})`; };
   const hexes = [];
   for (let row = 0, y = 20; y < 460; row++, y += h) {
     for (let x = (row % 2) * w / 2; x < 780; x += w) {
@@ -456,7 +477,7 @@ document.querySelectorAll('.card').forEach(c => {
   const labels = [['Mississauga', 120, 250], ['Toronto', 520, 190]];
   labels.forEach(([t, x, y]) => { const tx = document.createElementNS(NS, 'text'); tx.setAttribute('x', x); tx.setAttribute('y', y); tx.setAttribute('class', 'city-label'); tx.textContent = t; svg.appendChild(tx); });
   const pin = document.createElementNS(NS, 'g'); pin.setAttribute('class', 'pin');
-  pin.innerHTML = '<circle class="ring" r="9" cx="0" cy="0"/><circle r="7" fill="#0F6B5A" stroke="#fff" stroke-width="3"/>';
+  pin.innerHTML = '<circle class="ring" r="9" cx="0" cy="0"/><circle r="7" style="fill:var(--atlas-accent)" stroke="#fff" stroke-width="3"/>';
   svg.appendChild(pin);
 
   const chips = [...document.querySelectorAll('#atlasChips .chip')];
@@ -471,6 +492,7 @@ document.querySelectorAll('.card').forEach(c => {
     chips.forEach((c, i) => c.classList.toggle('on', i === li));
   };
   paint();
+  darkMq.addEventListener('change', paint);
   behaviours.atlas = {
     on() { if (reduce || timer) return; timer = setInterval(() => { li = (li + 1) % layers.length; paint(); }, 1500); li = (li + 1) % layers.length; paint(); },
     off() { clearInterval(timer); timer = null; }
