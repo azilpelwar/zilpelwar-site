@@ -1,0 +1,652 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ankur Zilpelwar</title>
+<meta name="description" content="Apps by Ankur Zilpelwar: GTA Atlas, CapitalPulse, Stepwise and FormCoach.">
+<meta name="theme-color" content="#E4E7E1">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wdth,wght@12..96,75..100,300..800&family=Instrument+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --fog:#E4E7E1; --ink:#17211C; --muted:#5E6862; --rule:#C9CFC7;
+  --display:"Bricolage Grotesque", ui-sans-serif, system-ui, sans-serif;
+  --body:"Instrument Sans", ui-sans-serif, system-ui, sans-serif;
+  --ease:cubic-bezier(.2,.7,.2,1);
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{-webkit-font-smoothing:antialiased}
+body{background:var(--fog);color:var(--ink);font-family:var(--body);font-size:16px;line-height:1.5;min-height:100vh}
+a{color:inherit}
+.wrap{max-width:1180px;margin:0 auto;padding:0 28px}
+
+/* ---------- Hero ---------- */
+.hero{padding:88px 0 56px;display:flex;justify-content:space-between;align-items:flex-end;gap:32px;flex-wrap:wrap}
+.hero h1{font-family:var(--display);font-weight:700;font-size:clamp(56px,9vw,128px);line-height:.88;letter-spacing:-.045em;font-variation-settings:"wdth" 80}
+.hero h1 span{display:block}
+.hero h1 .l{display:inline-block;opacity:0;transform:translateY(.35em);animation:rise .9s var(--ease) forwards}
+.hero h1 span:last-child{color:#2F5E4E}
+@keyframes rise{to{opacity:1;transform:none}}
+.gh{display:inline-flex;align-items:center;gap:10px;font-size:15px;font-weight:500;text-decoration:none;
+  padding:11px 18px 11px 14px;border-radius:99px;border:1.5px solid var(--rule);transition:all .3s var(--ease)}
+.gh svg{width:20px;height:20px}
+.gh:hover{background:var(--ink);color:var(--fog);border-color:var(--ink)}
+.gh:focus-visible{outline:3px solid var(--ink);outline-offset:3px}
+
+/* ---------- Grid ---------- */
+.bento{display:grid;grid-template-columns:repeat(6,1fr);gap:16px}
+.c-atlas,.c-capital,.c-stepwise,.c-coach{height:480px}
+.c-atlas{grid-column:span 4}
+.c-capital{grid-column:span 2}
+.c-stepwise,.c-coach{grid-column:span 3}
+.private-head{grid-column:1/-1;display:flex;align-items:baseline;gap:14px;margin:40px 0 4px}
+.private-head h3{font-family:var(--display);font-size:22px;font-weight:600;letter-spacing:-.02em}
+.private-head p{color:var(--muted);font-size:15px}
+.c-photos,.c-chat{grid-column:span 3;height:240px}
+
+/* ---------- Card shell ---------- */
+.card{position:relative;display:block;overflow:hidden;border-radius:30px;text-decoration:none;isolation:isolate;
+  transition:transform .5s var(--ease), box-shadow .5s var(--ease)}
+.card:hover,.card.is-active{transform:translateY(-6px)}
+.card:hover{box-shadow:0 30px 60px -30px var(--shadow,rgba(23,33,28,.45))}
+.card:focus-visible{outline:3px solid var(--ink);outline-offset:4px}
+.card::after{content:"";position:absolute;inset:0;z-index:3;pointer-events:none;opacity:0;transition:opacity .4s;
+  background:radial-gradient(420px circle at var(--mx,50%) var(--my,50%), var(--glow,rgba(255,255,255,.14)), transparent 60%)}
+.card:hover::after{opacity:1}
+.stage{position:absolute;inset:0;z-index:0}
+.info{position:absolute;left:0;right:0;bottom:0;z-index:2;padding:26px 28px 24px;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 18px;align-items:end}
+.info h2{font-family:var(--display);font-weight:650;font-size:32px;letter-spacing:-.03em;line-height:1;font-variation-settings:"wdth" 85;display:flex;align-items:center;flex-wrap:wrap;gap:8px 12px}
+.info p{grid-column:1;font-size:15px;line-height:1.45;max-width:46ch;opacity:.82}
+.info .domain{grid-column:1;font-size:13px;opacity:.6;margin-top:6px}
+.go{grid-column:2;grid-row:1/span 3;align-self:end;flex:none;width:48px;height:48px;border-radius:50%;display:grid;place-items:center;
+  border:1.5px solid currentColor;opacity:.55;transition:all .45s var(--ease)}
+.go svg{width:18px;height:18px;transition:transform .45s var(--ease)}
+.card:hover .go,.card.is-active .go{opacity:1;background:var(--go-bg);color:var(--go-fg);border-color:var(--go-bg)}
+.card:hover .go svg{transform:rotate(45deg)}
+
+/* =========================================================
+   ATLAS — choropleth that re-ranks by priority
+   ========================================================= */
+.c-atlas{background:#EEF3EF;color:var(--ink);--shadow:rgba(15,107,90,.5);--glow:rgba(15,107,90,.10); --go-bg:#0F6B5A;--go-fg:#fff}
+.c-atlas .stage svg{position:absolute;inset:0;width:100%;height:100%}
+.c-atlas .lake{fill:#CFE2E6}
+.c-atlas .hex{stroke:#EEF3EF;stroke-width:1.6;transition:fill .7s var(--ease)}
+.c-atlas .city-label{font:600 13px var(--body);fill:#2D3D36;opacity:.7}
+.c-atlas .pin{transition:transform .7s var(--ease)}
+.c-atlas .pin circle.ring{fill:none;stroke:#0F6B5A;stroke-width:2;transform-box:fill-box;transform-origin:center;animation:ring 2s ease-out infinite}
+@keyframes ring{from{transform:scale(.4);opacity:1}to{transform:scale(2.4);opacity:0}}
+.chips{position:absolute;top:24px;left:28px;z-index:2;display:flex;gap:8px;flex-wrap:wrap}
+.chip{font-size:13px;font-weight:500;padding:7px 13px;border-radius:99px;background:rgba(255,255,255,.75);backdrop-filter:blur(6px);
+  color:#2D3D36;border:1px solid rgba(23,33,28,.08);transition:all .4s var(--ease)}
+.chip.on{background:#0F6B5A;color:#fff;border-color:#0F6B5A}
+.legend{position:absolute;top:28px;right:28px;z-index:2;display:flex;align-items:center;gap:8px;font-size:12px;color:#3d4a44}
+.legend i{width:90px;height:8px;border-radius:4px;background:linear-gradient(90deg,#DCE9E0,#0F6B5A)}
+.c-atlas .info{background:linear-gradient(transparent,rgba(238,243,239,.92) 40%)}
+
+/* =========================================================
+   CAPITALPULSE — currency switch + AI answer
+   ========================================================= */
+.c-capital{background:radial-gradient(120% 80% at 80% 0%,#1B3170,#0C1A3A 60%);color:#EAF0FF;
+  --shadow:rgba(12,26,58,.7); --go-bg:#7AA8FF;--go-fg:#0C1A3A}
+.cp-top{position:absolute;top:26px;left:26px;right:26px}
+.cp-seg{display:inline-flex;background:rgba(255,255,255,.08);border-radius:99px;padding:3px;font-size:12px;font-weight:600}
+.cp-seg b{padding:5px 11px;border-radius:99px;color:#9fb3e0;transition:all .35s var(--ease);font-weight:600}
+.cp-seg b.on{background:#7AA8FF;color:#0C1A3A}
+.cp-label{margin-top:22px;font-size:13px;color:#9fb3e0}
+.cp-value{font-family:var(--display);font-weight:600;font-size:38px;letter-spacing:-.03em;font-variant-numeric:tabular-nums;font-variation-settings:"wdth" 80}
+.cp-delta{font-size:13px;color:#4CD9A0;font-weight:600}
+.cp-chart{position:absolute;left:0;top:150px;width:100%;height:150px}
+.cp-chart path.l{fill:none;stroke:#7AA8FF;stroke-width:2.5;stroke-linecap:round;stroke-linejoin:round}
+.cp-chart path.a{fill:url(#cpg)}
+.cp-chart .dot{fill:#fff;stroke:#7AA8FF;stroke-width:3}
+.cp-chart{transition:opacity .5s var(--ease)}
+.c-capital:hover .cp-chart,.c-capital.is-active .cp-chart{opacity:0}
+.cp-geo{position:absolute;left:26px;right:26px;top:186px;z-index:1;opacity:0;transform:translateY(10px);transition:all .5s var(--ease)}
+.c-capital:hover .cp-geo,.c-capital.is-active .cp-geo{opacity:1;transform:none}
+.cp-q{font-size:13px;color:#c9d6f5}
+.cp-q::before{content:"";display:inline-block;width:7px;height:7px;border-radius:50%;background:#4CD9A0;margin-right:8px;vertical-align:1px}
+.cp-map{display:block;height:96px;width:auto;max-width:100%;margin:8px auto 6px}
+.cp-map circle{fill:rgba(255,255,255,.13);transition:fill .5s var(--ease)}
+.c-capital:hover .cp-map circle.hl,.c-capital.is-active .cp-map circle.hl{fill:var(--c)}
+.cp-legend{display:flex;flex-wrap:wrap;gap:4px 14px;font-size:12px;color:#c9d6f5}
+.cp-legend span{display:inline-flex;align-items:center;gap:6px}
+.cp-legend i{width:8px;height:8px;border-radius:50%;background:var(--c)}
+.cp-legend b{font-weight:600;color:#fff}
+.c-capital .info{background:linear-gradient(transparent,#0C1A3A 45%)}
+
+/* =========================================================
+   STEPWISE — Two Sum, hash map approach
+   ========================================================= */
+.c-stepwise{background:#221C45;color:#ECE8FF;--shadow:rgba(34,28,69,.65);--glow:rgba(255,194,75,.10); --go-bg:#FFC24B;--go-fg:#221C45}
+.sw{position:absolute;top:28px;left:28px;right:28px}
+.sw-head{display:flex;justify-content:space-between;align-items:baseline;font-size:13px;color:#B7AEE6}
+.sw-head strong{font-family:var(--display);font-size:20px;color:#fff;font-weight:600;letter-spacing:-.02em}
+.sw-cells{display:grid;grid-template-columns:repeat(6,1fr);gap:8px;margin-top:18px}
+.sw-cell{position:relative;aspect-ratio:1;max-height:68px;border-radius:14px;background:#322A63;display:grid;place-items:center;
+  font-family:var(--display);font-weight:600;font-size:24px;transition:all .35s var(--ease);border:2px solid transparent}
+.sw-cell small{position:absolute;bottom:-20px;font:500 11px var(--body);color:#8A80C4}
+.sw-cell.cur{border-color:#FFC24B;background:#3D3378;transform:translateY(-4px)}
+.sw-cell.done{opacity:.55}
+.sw-cell.hit{background:#5EE6B0;color:#0F2A20;border-color:#5EE6B0;opacity:1;transform:translateY(-4px)}
+.sw-seen{margin-top:34px;display:flex;align-items:center;gap:8px;min-height:34px;flex-wrap:wrap}
+.sw-seen>span{font-size:13px;color:#8A80C4;margin-right:4px}
+.sw-kv{font-size:13px;font-weight:600;padding:5px 10px;border-radius:9px;background:rgba(255,194,75,.14);color:#FFD27A;
+  animation:pop .35s var(--ease)}
+.sw-kv.hit{background:#5EE6B0;color:#0F2A20}
+@keyframes pop{from{transform:scale(.6);opacity:0}}
+.sw-line{margin-top:14px;font-size:14px;color:#D9D3FF;min-height:22px}
+.sw-line b{color:#FFC24B;font-weight:600}
+.sw-line.found b{color:#5EE6B0}
+.c-stepwise .info{background:linear-gradient(transparent,#221C45 38%)}
+
+/* =========================================================
+   FORMCOACH — pose skeleton over ghost target
+   ========================================================= */
+.c-coach{background:radial-gradient(90% 90% at 50% 30%,#3A1A1C,#1A0D0F 70%);color:#FBE9E6;--shadow:rgba(58,26,28,.7);--glow:rgba(255,111,97,.14); --go-bg:#FF6F61;--go-fg:#1A0D0F}
+.fc-svg{position:absolute;left:50%;top:18px;transform:translateX(-50%);height:290px;width:auto}
+.fc-svg .bracket{fill:none;stroke:#FF6F61;stroke-width:3;stroke-linecap:round;opacity:.8}
+.fc-svg .ghost{fill:none;stroke:#F6E7E5;stroke-width:3;stroke-dasharray:2 7;stroke-linecap:round;stroke-linejoin:round;opacity:.45}
+.fc-svg .bone{fill:none;stroke:#FF6F61;stroke-width:5;stroke-linecap:round;stroke-linejoin:round}
+.fc-svg .jt{fill:#fff}
+.fc-svg .head{fill:none;stroke:#FF6F61;stroke-width:4}
+.fc-hud{position:absolute;top:26px;left:28px;right:28px;display:flex;justify-content:space-between;align-items:flex-start;z-index:2;pointer-events:none}
+.fc-reps{font-size:13px;color:#E8B9B3}
+.fc-reps b{display:block;font-family:var(--display);font-size:44px;line-height:1;color:#fff;font-weight:600;font-variant-numeric:tabular-nums}
+.fc-live{display:flex;align-items:center;gap:7px;font-size:12px;font-weight:600;color:#E8B9B3}
+.fc-live i{width:8px;height:8px;border-radius:50%;background:#FF6F61;animation:blink 1.4s infinite}
+@keyframes blink{50%{opacity:.25}}
+.fc-cue{position:absolute;right:28px;top:120px;z-index:2;background:#FF6F61;color:#1A0D0F;font-weight:600;font-size:14px;padding:8px 14px;border-radius:14px 14px 4px 14px;
+  opacity:0;transform:translateY(8px) scale(.95);transition:all .35s var(--ease)}
+.fc-cue.show{opacity:1;transform:none}
+.c-coach .info{background:linear-gradient(transparent,#1A0D0F 40%)}
+
+/* =========================================================
+   PRIVATE — Photos & Chat
+   ========================================================= */
+.c-photos,.c-chat{border-radius:24px; --go-bg:var(--ink);--go-fg:#fff;--glow:rgba(255,255,255,.4)}
+.c-photos{background:#EFECF4;color:var(--ink)}
+.c-chat{background:#E8EFF3;color:var(--ink)}
+.c-photos .info,.c-chat .info{padding:22px 24px;right:auto;width:55%;top:0;align-content:end}
+.c-photos .info h2,.c-chat .info h2{font-size:26px}
+.lock{width:14px;height:14px;opacity:.6}
+.mosaic{position:absolute;top:16px;right:16px;bottom:16px;width:44%;display:grid;grid-template-columns:repeat(4,1fr);grid-auto-rows:1fr;gap:6px;
+  filter:saturate(.25) blur(3px);transition:filter .6s var(--ease)}
+.mosaic i{border-radius:8px;transition:transform .6s var(--ease)}
+.c-photos:hover .mosaic,.c-photos.is-active .mosaic{filter:saturate(1) blur(1.5px)}
+.chatbox{position:absolute;top:18px;right:18px;bottom:18px;width:44%;display:flex;flex-direction:column;justify-content:flex-end;gap:8px;
+  filter:saturate(.3);transition:filter .6s var(--ease)}
+.c-chat:hover .chatbox,.c-chat.is-active .chatbox{filter:none}
+.msg{font-size:13px;line-height:1.4;padding:9px 12px;border-radius:14px;max-width:92%}
+.msg.q{align-self:flex-end;background:#1F6E93;color:#fff;border-bottom-right-radius:4px;min-height:36px}
+.msg.a{align-self:flex-start;background:#fff;color:var(--ink);border-bottom-left-radius:4px;opacity:0;transform:translateY(6px);transition:all .45s var(--ease)}
+.msg.a.show{opacity:1;transform:none}
+.src{display:flex;gap:6px;margin-top:6px}
+.src span{font-size:11px;font-weight:600;padding:3px 8px;border-radius:6px;background:#E8EFF3;color:#1F6E93}
+.caret{display:inline-block;width:1.5px;height:1em;background:#fff;vertical-align:-2px;margin-left:1px;animation:blink 1s infinite}
+
+footer{margin:72px 0 40px;padding-top:22px;border-top:1px solid var(--rule);display:flex;justify-content:space-between;gap:16px;font-size:14px;color:var(--muted)}
+footer a{text-decoration:none;border-bottom:1px solid var(--rule)}
+
+/* ---------- Responsive ---------- */
+@media (max-width:980px){
+  .hero{grid-template-columns:1fr;gap:24px;padding-top:64px}
+  .bento{grid-template-columns:repeat(2,1fr)}
+  .c-atlas{grid-column:1/-1}
+  .c-capital,.c-stepwise{grid-column:span 1}
+  .c-coach{grid-column:1/-1}
+  .c-photos,.c-chat{grid-column:span 1}
+}
+@media (max-width:640px){
+  .wrap{padding:0 16px}
+  .bento{grid-template-columns:1fr;gap:14px}
+  .bento>*{grid-column:1/-1 !important}
+  .c-photos,.c-chat{height:320px}
+  .c-photos .info,.c-chat .info{width:100%;top:auto}
+  .mosaic,.chatbox{left:16px;right:16px;width:auto;top:16px;bottom:auto;height:46%}
+  .chatbox{justify-content:flex-start}
+  .info h2{font-size:28px}
+  .legend{display:none}
+  footer{flex-direction:column}
+}
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation:none !important;transition:none !important}
+  .hero h1 .l{opacity:1;transform:none}
+  .cp-geo{opacity:1;transform:none}.cp-chart{opacity:0}
+  .cp-map circle.hl{fill:var(--c)}
+}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<header class="hero">
+  <h1 aria-label="Ankur Zilpelwar"><span>Ankur</span><span>Zilpelwar</span></h1>
+  <a class="gh" href="https://github.com/azilpelwar" target="_blank" rel="noopener noreferrer">
+    <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 .5a11.5 11.5 0 0 0-3.64 22.41c.58.1.79-.25.79-.56v-2c-3.2.7-3.88-1.37-3.88-1.37-.53-1.33-1.28-1.69-1.28-1.69-1.05-.71.08-.7.08-.7 1.16.08 1.77 1.19 1.77 1.19 1.03 1.77 2.7 1.26 3.36.96.1-.75.4-1.26.73-1.55-2.55-.29-5.24-1.28-5.24-5.68 0-1.26.45-2.28 1.19-3.09-.12-.29-.52-1.46.11-3.04 0 0 .97-.31 3.17 1.18a11 11 0 0 1 5.77 0c2.2-1.49 3.17-1.18 3.17-1.18.63 1.58.23 2.75.11 3.04.74.81 1.19 1.83 1.19 3.09 0 4.41-2.69 5.38-5.25 5.67.41.36.78 1.06.78 2.14v3.17c0 .31.21.67.8.56A11.5 11.5 0 0 0 12 .5Z"/></svg>
+    azilpelwar
+  </a>
+</header>
+
+<main class="bento">
+
+  <!-- ATLAS -->
+  <a class="card c-atlas" href="https://atlas.zilpelwar.com" target="_blank" rel="noopener noreferrer" data-card="atlas">
+    <div class="stage" aria-hidden="true">
+      <svg id="atlasMap" viewBox="0 0 760 460" preserveAspectRatio="xMidYMid slice"></svg>
+      <div class="chips" id="atlasChips">
+        <span class="chip on">Schools</span><span class="chip">Transit</span><span class="chip">Parks</span><span class="chip">Quiet streets</span>
+      </div>
+      <div class="legend">Weak match <i></i> Strong</div>
+    </div>
+    <div class="info">
+      <h2>GTA Atlas</h2>
+      <p>Find the GTA neighbourhood that fits what you care about.</p>
+      <span class="domain">atlas.zilpelwar.com</span>
+      <span class="go"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M7 17 17 7M9 7h8v8"/></svg></span>
+    </div>
+  </a>
+
+  <!-- CAPITALPULSE -->
+  <a class="card c-capital" href="https://capitalpulse.app" target="_blank" rel="noopener noreferrer" data-card="capital">
+    <div class="stage" aria-hidden="true">
+      <div class="cp-top">
+        <div class="cp-seg" id="cpSeg"><b class="on">USD</b><b>CAD</b><b>INR</b></div>
+        <div class="cp-label">Net worth, all brokers</div>
+        <div class="cp-value" id="cpValue">$248,310</div>
+        <div class="cp-delta">+4.2% this quarter</div>
+      </div>
+      <svg class="cp-chart" viewBox="0 0 300 150" preserveAspectRatio="none">
+        <defs><linearGradient id="cpg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#7AA8FF" stop-opacity=".35"/><stop offset="1" stop-color="#7AA8FF" stop-opacity="0"/></linearGradient></defs>
+        <path class="a" id="cpArea"/>
+        <path class="l" id="cpLine"/>
+      </svg>
+      <div class="cp-geo">
+        <div class="cp-q">Where is my money invested?</div>
+        <svg class="cp-map" id="cpMap" viewBox="0 0 350 128"></svg>
+        <div class="cp-legend">
+          <span style="--c:#7AA8FF"><i></i>United States <b>48%</b></span>
+          <span style="--c:#4CD9A0"><i></i>Canada <b>31%</b></span>
+          <span style="--c:#F5C76B"><i></i>India <b>21%</b></span>
+        </div>
+      </div>
+    </div>
+    <div class="info">
+      <h2>CapitalPulse</h2>
+      <p>Every account across Canada, the US and India, in one currency.</p>
+      <span class="domain">capitalpulse.app</span>
+      <span class="go"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M7 17 17 7M9 7h8v8"/></svg></span>
+    </div>
+  </a>
+
+  <!-- STEPWISE -->
+  <a class="card c-stepwise" href="https://stepwise.zilpelwar.com" target="_blank" rel="noopener noreferrer" data-card="stepwise">
+    <div class="stage" aria-hidden="true">
+      <div class="sw">
+        <div class="sw-head"><strong>Two Sum</strong><span>target = 18</span></div>
+        <div class="sw-cells" id="swCells"></div>
+        <div class="sw-seen" id="swSeen"><span>seen</span></div>
+        <div class="sw-line" id="swLine">Hash map approach</div>
+      </div>
+    </div>
+    <div class="info">
+      <h2>Stepwise</h2>
+      <p>Coding-interview problems, animated one step at a time.</p>
+      <span class="domain">stepwise.zilpelwar.com</span>
+      <span class="go"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M7 17 17 7M9 7h8v8"/></svg></span>
+    </div>
+  </a>
+
+  <!-- FORMCOACH -->
+  <a class="card c-coach" href="https://health.zilpelwar.com" target="_blank" rel="noopener noreferrer" data-card="coach">
+    <div class="stage" aria-hidden="true">
+      <div class="fc-hud">
+        <div class="fc-reps">Squats<b id="fcReps">0</b></div>
+        <div class="fc-live"><i></i>Tracking on device</div>
+      </div>
+      <div class="fc-cue" id="fcCue">Chest up</div>
+      <svg class="fc-svg" id="fcSvg" viewBox="0 0 220 300">
+        <!-- camera brackets -->
+        <path class="bracket" d="M20 50V20h30M170 20h30v30M200 250v30h-30M50 280H20v-30"/>
+        <!-- ghost target pose (bottom of squat) -->
+        <g class="ghost">
+          <circle cx="128" cy="104" r="15"/>
+          <polyline points="122,122 86,186 136,206 116,262"/>
+          <polyline points="122,128 172,140"/>
+        </g>
+        <!-- live skeleton -->
+        <circle class="head" r="15" cx="110" cy="52">
+          <animate attributeName="cx" values="110;128;110" dur="2.2s" repeatCount="indefinite" calcMode="spline" keySplines=".45 0 .55 1;.45 0 .55 1"/>
+          <animate attributeName="cy" values="52;104;52" dur="2.2s" repeatCount="indefinite" calcMode="spline" keySplines=".45 0 .55 1;.45 0 .55 1"/>
+        </circle>
+        <polyline class="bone" points="110,70 110,148 110,206 116,262">
+          <animate attributeName="points" dur="2.2s" repeatCount="indefinite" calcMode="spline" keySplines=".45 0 .55 1;.45 0 .55 1"
+            values="110,70 110,148 110,206 116,262; 122,122 86,186 136,206 116,262; 110,70 110,148 110,206 116,262"/>
+        </polyline>
+        <polyline class="bone" points="110,78 110,140">
+          <animate attributeName="points" dur="2.2s" repeatCount="indefinite" calcMode="spline" keySplines=".45 0 .55 1;.45 0 .55 1"
+            values="110,78 110,140; 122,128 172,140; 110,78 110,140"/>
+        </polyline>
+        <circle class="jt" r="5" cx="110" cy="148">
+          <animate attributeName="cx" values="110;86;110" dur="2.2s" repeatCount="indefinite" calcMode="spline" keySplines=".45 0 .55 1;.45 0 .55 1"/>
+          <animate attributeName="cy" values="148;186;148" dur="2.2s" repeatCount="indefinite" calcMode="spline" keySplines=".45 0 .55 1;.45 0 .55 1"/>
+        </circle>
+        <circle class="jt" r="5" cx="110" cy="206">
+          <animate attributeName="cx" values="110;136;110" dur="2.2s" repeatCount="indefinite" calcMode="spline" keySplines=".45 0 .55 1;.45 0 .55 1"/>
+        </circle>
+        <circle class="jt" r="5" cx="116" cy="262"/>
+        <circle class="jt" r="4" cx="110" cy="70">
+          <animate attributeName="cx" values="110;122;110" dur="2.2s" repeatCount="indefinite" calcMode="spline" keySplines=".45 0 .55 1;.45 0 .55 1"/>
+          <animate attributeName="cy" values="70;122;70" dur="2.2s" repeatCount="indefinite" calcMode="spline" keySplines=".45 0 .55 1;.45 0 .55 1"/>
+        </circle>
+      </svg>
+    </div>
+    <div class="info">
+      <h2>FormCoach</h2>
+      <p>Your webcam checks your form and counts your reps.</p>
+      <span class="domain">health.zilpelwar.com</span>
+      <span class="go"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M7 17 17 7M9 7h8v8"/></svg></span>
+    </div>
+  </a>
+
+  <div class="private-head">
+    <h3>Family</h3>
+    <p>Sign-in required</p>
+  </div>
+
+  <!-- PHOTOS -->
+  <a class="card c-photos" href="https://photos.zilpelwar.com" target="_blank" rel="noopener noreferrer" data-card="photos">
+    <div class="stage" aria-hidden="true"><div class="mosaic" id="mosaic"></div></div>
+    <div class="info">
+      <h2>Photos <svg class="lock" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg></h2>
+      <p>Family photos and videos.</p>
+      <span class="go"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M7 17 17 7M9 7h8v8"/></svg></span>
+    </div>
+  </a>
+
+  <!-- CHAT -->
+  <a class="card c-chat" href="https://chat.zilpelwar.com" target="_blank" rel="noopener noreferrer" data-card="chat">
+    <div class="stage" aria-hidden="true">
+      <div class="chatbox">
+        <div class="msg q" id="chatQ">Where's the dishwasher warranty?</div>
+        <div class="msg a" id="chatA">It's in Documents. Coverage runs until March 2028.
+          <div class="src"><span>Warranty.pdf</span><span>Receipt photo</span></div>
+        </div>
+      </div>
+    </div>
+    <div class="info">
+      <h2>Chat <svg class="lock" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg></h2>
+      <p>Ask anything about family documents and photos.</p>
+      <span class="go"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M7 17 17 7M9 7h8v8"/></svg></span>
+    </div>
+  </a>
+</main>
+
+<footer>
+  <span>© <span id="yr"></span> Ankur Zilpelwar. Built in Mississauga, Ontario.</span>
+  <a href="https://github.com/azilpelwar" target="_blank" rel="noopener noreferrer">github.com/azilpelwar</a>
+</footer>
+</div>
+
+<script>
+(() => {
+const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+const touch = matchMedia('(hover: none)').matches;
+const NS = 'http://www.w3.org/2000/svg';
+document.getElementById('yr').textContent = new Date().getFullYear();
+
+/* Hero letters */
+document.querySelectorAll('.hero h1 span').forEach((s, si) => {
+  const t = s.textContent; s.textContent = '';
+  [...t].forEach((ch, i) => {
+    const l = document.createElement('span'); l.className = 'l'; l.textContent = ch;
+    l.style.animationDelay = (si * 0.18 + i * 0.035) + 's'; s.appendChild(l);
+  });
+});
+
+/* Registry: each card exposes on()/off() */
+const behaviours = {};
+
+/* Cursor glow */
+document.querySelectorAll('.card').forEach(c => {
+  c.addEventListener('pointermove', e => {
+    const r = c.getBoundingClientRect();
+    c.style.setProperty('--mx', (e.clientX - r.left) + 'px');
+    c.style.setProperty('--my', (e.clientY - r.top) + 'px');
+  });
+});
+
+/* ---------------- ATLAS ---------------- */
+(() => {
+  const svg = document.getElementById('atlasMap');
+  const lakeY = x => 360 + 26 * Math.sin(x / 110) + 14 * Math.sin(x / 41);
+  // Lake Ontario
+  let d = 'M0 ' + lakeY(0);
+  for (let x = 0; x <= 760; x += 20) d += ' L' + x + ' ' + lakeY(x);
+  d += ' L760 460 L0 460Z';
+  const lake = document.createElementNS(NS, 'path'); lake.setAttribute('d', d); lake.setAttribute('class', 'lake'); svg.appendChild(lake);
+
+  const R = 15, w = Math.sqrt(3) * R, h = 1.5 * R;
+  const inside = (x, y) => {
+    if (y > lakeY(x) - 8) return false;
+    const e = (cx, cy, rx, ry) => ((x - cx) / rx) ** 2 + ((y - cy) / ry) ** 2 < 1;
+    return e(210, 230, 200, 150) || e(500, 210, 230, 165) || e(330, 120, 150, 90);
+  };
+  const hexPts = (cx, cy) => Array.from({length: 6}, (_, k) => {
+    const a = Math.PI / 180 * (60 * k - 30); return (cx + R * Math.cos(a)).toFixed(1) + ',' + (cy + R * Math.sin(a)).toFixed(1);
+  }).join(' ');
+  const layers = [
+    (x, y) => Math.sin(x / 70 + 1) * Math.cos(y / 60) ,
+    (x, y) => Math.cos((x - 520) / 90) - Math.abs(y - 230) / 120,
+    (x, y) => Math.sin(x / 50) * Math.sin(y / 45 + 2) + (y / 400),
+    (x, y) => -Math.cos(x / 120 - 1) + Math.sin(y / 80)
+  ];
+  const lerp = (a, b, t) => Math.round(a + (b - a) * t);
+  const col = t => `rgb(${lerp(220, 15, t)},${lerp(233, 107, t)},${lerp(224, 90, t)})`;
+  const hexes = [];
+  for (let row = 0, y = 20; y < 460; row++, y += h) {
+    for (let x = (row % 2) * w / 2; x < 780; x += w) {
+      if (!inside(x, y)) continue;
+      const p = document.createElementNS(NS, 'polygon');
+      p.setAttribute('points', hexPts(x, y)); p.setAttribute('class', 'hex');
+      svg.appendChild(p); hexes.push({p, x, y});
+    }
+  }
+  const labels = [['Mississauga', 120, 250], ['Toronto', 520, 190]];
+  labels.forEach(([t, x, y]) => { const tx = document.createElementNS(NS, 'text'); tx.setAttribute('x', x); tx.setAttribute('y', y); tx.setAttribute('class', 'city-label'); tx.textContent = t; svg.appendChild(tx); });
+  const pin = document.createElementNS(NS, 'g'); pin.setAttribute('class', 'pin');
+  pin.innerHTML = '<circle class="ring" r="9" cx="0" cy="0"/><circle r="7" fill="#0F6B5A" stroke="#fff" stroke-width="3"/>';
+  svg.appendChild(pin);
+
+  const chips = [...document.querySelectorAll('#atlasChips .chip')];
+  let li = 0, timer = null;
+  const paint = () => {
+    const f = layers[li];
+    const vals = hexes.map(hx => f(hx.x, hx.y));
+    const mn = Math.min(...vals), mx = Math.max(...vals);
+    let best = 0;
+    hexes.forEach((hx, i) => { const t = (vals[i] - mn) / (mx - mn); hx.p.style.fill = col(Math.pow(t, 1.2)); if (vals[i] > vals[best]) best = i; });
+    pin.style.transform = `translate(${hexes[best].x}px,${hexes[best].y}px)`;
+    chips.forEach((c, i) => c.classList.toggle('on', i === li));
+  };
+  paint();
+  behaviours.atlas = {
+    on() { if (reduce || timer) return; timer = setInterval(() => { li = (li + 1) % layers.length; paint(); }, 1500); li = (li + 1) % layers.length; paint(); },
+    off() { clearInterval(timer); timer = null; }
+  };
+})();
+
+/* ---------------- CAPITALPULSE ---------------- */
+(() => {
+  const base = 248310, rates = {USD: 1, CAD: 1.38, INR: 84.2};
+  const fmt = {
+    USD: v => '$' + Math.round(v).toLocaleString('en-US'),
+    CAD: v => 'C$' + Math.round(v).toLocaleString('en-US'),
+    INR: v => '₹' + Math.round(v).toLocaleString('en-IN')
+  };
+  const keys = ['USD', 'CAD', 'INR'];
+  // Dot map: rough country outlines (lon, lat). Illustrative only.
+  const P = {
+    ca: [[-141,69],[-120,70],[-95,72],[-80,70],[-62,60],[-55,50],[-67,45],[-83,46],[-95,49],[-123,49],[-130,55],[-141,60]],
+    us: [[-124,48.9],[-95,48.9],[-83,46],[-70,44],[-75,38],[-81,31],[-80,25],[-90,29],[-97,26],[-106,31],[-117,32],[-124,40]],
+    in: [[68,24],[72,21],[73,16],[77,8],[80,13],[80,16],[87,21],[89,22],[92,26],[88,27],[80,30],[75,34],[71,28]],
+    ak: [[-168,66],[-141,69],[-141,60],[-152,58],[-165,60]],
+    sa: [[-80,10],[-60,10],[-35,-7],[-55,-35],[-70,-55],[-75,-20],[-81,-5]],
+    eu: [[-10,36],[0,43],[-5,48],[5,58],[20,70],[30,70],[40,55],[30,45],[25,36],[10,44]],
+    af: [[-17,15],[-5,36],[10,37],[32,31],[43,12],[51,11],[40,-15],[20,-35],[12,-5],[-8,5]],
+    as: [[40,55],[60,70],[100,75],[140,70],[160,62],[130,40],[120,25],[105,10],[95,20],[92,26],[80,30],[70,35],[60,25],[48,30],[40,40]],
+    au: [[114,-22],[130,-12],[142,-11],[153,-27],[146,-38],[135,-34],[115,-34]]
+  };
+  const hl = {us: '#7AA8FF', ak: '#7AA8FF', ca: '#4CD9A0', in: '#F5C76B'};
+  const inPoly = (x, y, poly) => { let c = false; for (let i = 0, j = poly.length - 1; i < poly.length; j = i++) { const [xi, yi] = poly[i], [xj, yj] = poly[j]; if ((yi > y) !== (yj > y) && x < (xj - xi) * (y - yi) / (yj - yi) + xi) c = !c; } return c; };
+  const map = document.getElementById('cpMap'); let mh = '';
+  for (let lat = 76; lat >= -54; lat -= 4.5) for (let lon = -168; lon <= 178; lon += 4.5) {
+    const key = ['in', 'us', 'ca', 'ak', 'sa', 'eu', 'af', 'as', 'au'].find(k => inPoly(lon, lat, P[k]));
+    if (!key) continue;
+    const x = ((lon + 170) * 350 / 350).toFixed(1), y = ((78 - lat) * 128 / 134).toFixed(1);
+    mh += hl[key] ? `<circle class="hl" style="--c:${hl[key]};transition-delay:${((lon + 170) / 350 * .5).toFixed(2)}s" cx="${x}" cy="${y}" r="1.7"/>` : `<circle cx="${x}" cy="${y}" r="1.5"/>`;
+  }
+  map.innerHTML = mh;
+  const segs = [...document.querySelectorAll('#cpSeg b')];
+  const valEl = document.getElementById('cpValue');
+  const line = document.getElementById('cpLine'), area = document.getElementById('cpArea');
+  const pts = [112, 118, 104, 108, 92, 96, 84, 88, 70, 76, 60, 64, 48, 40];
+  const shapes = [0, 6, -5].map(s => pts.map((y, i) => y + Math.sin(i * 1.3 + s) * 5));
+  const path = ys => ys.map((y, i) => (i ? 'L' : 'M') + (i * 300 / (ys.length - 1)).toFixed(1) + ' ' + y.toFixed(1)).join(' ');
+  const draw = k => { const p = path(shapes[k]); line.setAttribute('d', p); area.setAttribute('d', p + ' L300 150 L0 150Z'); };
+  draw(0);
+  let ci = 0, cur = base, timer = null, raf;
+  const tween = to => {
+    cancelAnimationFrame(raf); const from = cur, t0 = performance.now(), k = keys[ci];
+    const step = t => { const p = Math.min(1, (t - t0) / 700), e = 1 - Math.pow(1 - p, 3); cur = from + (to - from) * e; valEl.textContent = fmt[k](cur); if (p < 1) raf = requestAnimationFrame(step); };
+    raf = requestAnimationFrame(step);
+  };
+  const go = i => { ci = i; segs.forEach((s, j) => s.classList.toggle('on', j === i)); draw(i); tween(base * rates[keys[i]]); };
+  line.style.transition = 'd .7s cubic-bezier(.2,.7,.2,1)'; area.style.transition = 'd .7s cubic-bezier(.2,.7,.2,1)';
+  behaviours.capital = {
+    on() { if (reduce || timer) return; go(1); timer = setInterval(() => go((ci + 1) % 3), 1800); },
+    off() { clearInterval(timer); timer = null; cancelAnimationFrame(raf); cur = base; go(0); valEl.textContent = fmt.USD(base); }
+  };
+})();
+
+/* ---------------- STEPWISE: Two Sum ---------------- */
+(() => {
+  const nums = [3, 9, 2, 14, 7, 11], target = 18;
+  const cellsEl = document.getElementById('swCells'), seenEl = document.getElementById('swSeen'), lineEl = document.getElementById('swLine');
+  const cells = nums.map((n, i) => { const c = document.createElement('div'); c.className = 'sw-cell'; c.innerHTML = n + '<small>' + i + '</small>'; cellsEl.appendChild(c); return c; });
+  const idle = 'Hash map approach';
+  // build steps
+  const steps = []; const seen = {};
+  for (let i = 0; i < nums.length; i++) {
+    const need = target - nums[i];
+    if (need in seen) { steps.push({i, kind: 'found', need, j: seen[need]}); break; }
+    steps.push({i, kind: 'store', need}); seen[nums[i]] = i;
+  }
+  let si = -1, timer = null;
+  const reset = () => {
+    si = -1; cells.forEach(c => c.className = 'sw-cell');
+    seenEl.innerHTML = '<span>seen</span>'; lineEl.className = 'sw-line'; lineEl.textContent = idle;
+  };
+  const tick = () => {
+    si++;
+    if (si >= steps.length) { reset(); si = 0; }
+    const s = steps[si];
+    cells.forEach((c, k) => { c.className = 'sw-cell' + (k < s.i ? ' done' : '') + (k === s.i ? ' cur' : ''); });
+    if (s.kind === 'store') {
+      lineEl.className = 'sw-line';
+      lineEl.innerHTML = `i = ${s.i}: need <b>${s.need}</b>, not seen yet. Store ${nums[s.i]} → ${s.i}`;
+      const kv = document.createElement('span'); kv.className = 'sw-kv'; kv.textContent = nums[s.i] + ' → ' + s.i; seenEl.appendChild(kv);
+    } else {
+      cells[s.i].className = 'sw-cell hit'; cells[s.j].className = 'sw-cell hit';
+      [...seenEl.querySelectorAll('.sw-kv')].forEach(k => { if (k.textContent.startsWith(s.need + ' ')) k.classList.add('hit'); });
+      lineEl.className = 'sw-line found';
+      lineEl.innerHTML = `Found the pair: <b>${s.need} + ${nums[s.i]} = ${target}</b>, indices [${s.j}, ${s.i}]`;
+    }
+  };
+  behaviours.stepwise = {
+    on() { if (timer) return; if (reduce) { si = steps.length - 2; tick(); return; }
+      tick(); timer = setInterval(() => { tick(); if (steps[si].kind === 'found') { clearInterval(timer); timer = setTimeout(() => { reset(); behaviours.stepwise._loop(); }, 2200); } }, 900); },
+    _loop() { timer = null; this.on(); },
+    off() { clearInterval(timer); clearTimeout(timer); timer = null; reset(); }
+  };
+})();
+
+/* ---------------- FORMCOACH ---------------- */
+(() => {
+  const svg = document.getElementById('fcSvg'), reps = document.getElementById('fcReps'), cue = document.getElementById('fcCue');
+  const cues = ['Chest up', 'Good depth', 'Knees out', 'Nice and slow'];
+  svg.pauseAnimations(); svg.setCurrentTime(0);
+  let r = 0, timers = [];
+  behaviours.coach = {
+    on() {
+      if (reduce || timers.length) return;
+      svg.setCurrentTime(0); svg.unpauseAnimations();
+      timers.push(setInterval(() => { r = r >= 12 ? 1 : r + 1; reps.textContent = r; }, 2200));
+      let c = 0;
+      const showCue = () => { cue.textContent = cues[c++ % cues.length]; cue.classList.add('show'); setTimeout(() => cue.classList.remove('show'), 1300); };
+      timers.push(setTimeout(showCue, 1100)); timers.push(setInterval(showCue, 2200));
+    },
+    off() { timers.forEach(t => { clearInterval(t); clearTimeout(t); }); timers = []; svg.pauseAnimations(); svg.setCurrentTime(0); cue.classList.remove('show'); }
+  };
+})();
+
+/* ---------------- PHOTOS ---------------- */
+(() => {
+  const m = document.getElementById('mosaic');
+  const pal = [[28,70,62],[200,45,55],[340,55,62],[45,75,60],[150,35,45],[210,55,40],[15,60,55],[270,30,60],[95,40,50],[190,50,65],[330,40,45],[35,55,70]];
+  const tiles = pal.map(([hh, s, l], i) => {
+    const t = document.createElement('i');
+    t.style.background = `linear-gradient(${120 + i * 17}deg, hsl(${hh} ${s}% ${l}%), hsl(${(hh + 30) % 360} ${s - 10}% ${l - 18}%))`;
+    m.appendChild(t); return t;
+  });
+  let timer = null;
+  const shuffle = () => tiles.forEach(t => t.style.transform = `scale(${0.85 + Math.random() * 0.2}) rotate(${(Math.random() - .5) * 6}deg)`);
+  behaviours.photos = {
+    on() { if (reduce || timer) return; shuffle(); timer = setInterval(shuffle, 1200); },
+    off() { clearInterval(timer); timer = null; tiles.forEach(t => t.style.transform = ''); }
+  };
+})();
+
+/* ---------------- CHAT ---------------- */
+(() => {
+  const q = document.getElementById('chatQ'), a = document.getElementById('chatA');
+  const text = q.textContent; let timers = [];
+  behaviours.chat = {
+    on() {
+      if (reduce || timers.length) return;
+      a.classList.remove('show'); q.innerHTML = '<span class="caret"></span>';
+      let i = 0;
+      const t = setInterval(() => {
+        i++; q.innerHTML = text.slice(0, i) + '<span class="caret"></span>';
+        if (i >= text.length) { clearInterval(t); q.textContent = text; timers.push(setTimeout(() => a.classList.add('show'), 500)); }
+      }, 38);
+      timers.push(t);
+    },
+    off() { timers.forEach(t => { clearInterval(t); clearTimeout(t); }); timers = []; q.textContent = text; a.classList.remove('show'); }
+  };
+})();
+
+/* ---------------- Wiring: hover on desktop, in-view on touch ---------------- */
+const cards = [...document.querySelectorAll('[data-card]')];
+if (touch) {
+  const io = new IntersectionObserver(es => es.forEach(e => {
+    const b = behaviours[e.target.dataset.card];
+    if (e.isIntersecting) { e.target.classList.add('is-active'); b.on(); }
+    else { e.target.classList.remove('is-active'); b.off(); }
+  }), {threshold: .6});
+  cards.forEach(c => io.observe(c));
+} else {
+  cards.forEach(c => {
+    const b = behaviours[c.dataset.card];
+    c.addEventListener('mouseenter', () => b.on());
+    c.addEventListener('mouseleave', () => b.off());
+    c.addEventListener('focus', () => b.on());
+    c.addEventListener('blur', () => b.off());
+  });
+}
+if (reduce) { behaviours.chat.off(); document.getElementById('chatA').classList.add('show'); }
+})();
+</script>
+</body>
+</html>
