@@ -1,0 +1,29 @@
+# zilpelwar.com: static landing page served by nginx, behind Nginx Proxy Manager.
+# No host ports: the proxy reaches this container over its Docker network by the alias "zilpelwar-site".
+services:
+  site:
+    image: nginx:1.27-alpine
+    restart: unless-stopped
+    read_only: true
+    tmpfs:
+      - /var/cache/nginx
+      - /var/run
+    volumes:
+      - ./site:/usr/share/nginx/html:ro
+      - ./nginx.conf:/etc/nginx/conf.d/default.conf:ro
+    networks:
+      proxy:
+        aliases: [zilpelwar-site]
+    deploy:
+      resources:
+        limits:
+          memory: 32m
+    healthcheck:
+      test: ["CMD", "wget", "-qO-", "http://127.0.0.1/healthz"]
+      interval: 60s
+      timeout: 3s
+
+networks:
+  proxy:
+    external: true
+    name: ${PROXY_NETWORK:-nginx-proxy_default}
