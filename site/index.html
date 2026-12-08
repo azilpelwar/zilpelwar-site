@@ -4,7 +4,22 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Ankur Zilpelwar</title>
-<meta name="description" content="Apps by Ankur Zilpelwar: GTA Atlas, CapitalPulse, Stepwise and Health.">
+<meta name="description" content="Ankur Zilpelwar, software engineer in Toronto. Apps: GTA Atlas, Stepwise, Pulsewise and CapitalPulse.">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="/favicon-32.png" sizes="32x32" type="image/png">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://zilpelwar.com/">
+<meta property="og:title" content="Ankur Zilpelwar">
+<meta property="og:description" content="Software engineer in Toronto. Small apps for things I need day to day: GTA Atlas, Stepwise, Pulsewise and CapitalPulse.">
+<meta property="og:image" content="https://zilpelwar.com/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Ankur Zilpelwar: GTA Atlas, Stepwise, Pulsewise and CapitalPulse">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Ankur Zilpelwar">
+<meta name="twitter:description" content="Software engineer in Toronto. Small apps for things I need day to day.">
+<meta name="twitter:image" content="https://zilpelwar.com/og.png">
 <meta name="color-scheme" content="light dark">
 <meta name="theme-color" content="#E4E7E1" media="(prefers-color-scheme: light)">
 <meta name="theme-color" content="#111714" media="(prefers-color-scheme: dark)">
@@ -16,7 +31,7 @@
   --fog:#E4E7E1; --ink:#17211C; --muted:#5E6862; --rule:#C9CFC7; --name2:#2F5E4E;
   --atlas-bg:#EEF3EF; --atlas-lake:#CFE2E6; --atlas-label:#2D3D36; --atlas-accent:#0F6B5A; --atlas-lo:#DCE9E0;
   --chip-bg:rgba(255,255,255,.75); --chip-fg:#2D3D36; --chip-line:rgba(23,33,28,.08); --atlas-scrim:rgba(238,243,239,.92);
-  --on-accent:#fff; --ph-glow1:rgba(255,170,140,.35); --ph-glow2:rgba(150,170,255,.30); --ph-sel:#4C6FFF; --photos-bg:#EFECF4; --chat-bg:#E8EFF3; --bubble-a:#fff; --src-bg:#E8EFF3; --src-fg:#1F6E93;
+  --on-accent:#fff; --card2:#EEF1EC; --live:#13915A;
   --display:"Bricolage Grotesque", ui-sans-serif, system-ui, sans-serif;
   --body:"Instrument Sans", ui-sans-serif, system-ui, sans-serif;
   --ease:cubic-bezier(.2,.7,.2,1);
@@ -26,11 +41,10 @@
     --fog:#111714; --ink:#E6ECE8; --muted:#97A39C; --rule:#2B3530; --name2:#7FC4A8;
     --atlas-bg:#12201C; --atlas-lake:#122A31; --atlas-label:#CFE0D8; --atlas-accent:#3FD0A8; --atlas-lo:#1C3530;
     --chip-bg:rgba(18,32,28,.78); --chip-fg:#CFE0D8; --chip-line:rgba(255,255,255,.08); --atlas-scrim:rgba(18,32,28,.94);
-    --on-accent:#0B1A16; --ph-glow1:rgba(255,140,110,.16); --ph-glow2:rgba(120,140,255,.16); --ph-sel:#8EA6FF; --photos-bg:#1C1A24; --chat-bg:#14212A; --bubble-a:#22323D; --src-bg:#14212A; --src-fg:#8FCBEA;
+    --on-accent:#0B1A16; --card2:#18201C; --live:#5EE6A0;
   }
   .card:hover{box-shadow:0 30px 60px -30px rgba(0,0,0,.8)}
   .c-atlas .chip.on{color:#0B1A16}
-  .c-photos,.c-chat{--glow:rgba(255,255,255,.07)}
   .c-atlas{--glow:rgba(63,208,168,.10)}
 }
 *{box-sizing:border-box;margin:0;padding:0}
@@ -40,35 +54,34 @@ a{color:inherit}
 .wrap{max-width:1180px;margin:0 auto;padding:0 28px}
 
 /* ---------- Hero ---------- */
-.hero{padding:88px 0 56px;display:flex;justify-content:space-between;align-items:flex-end;gap:32px;flex-wrap:wrap}
+.hero{padding:88px 0 64px;max-width:900px}
 .hero h1{font-family:var(--display);font-weight:700;font-size:clamp(56px,9vw,128px);line-height:.88;letter-spacing:-.045em;font-variation-settings:"wdth" 80}
 .hero h1 span{display:block}
 .hero h1 .l{display:inline-block;opacity:0;transform:translateY(.35em);animation:rise .9s var(--ease) forwards}
 .hero h1 span:last-child{color:var(--name2)}
 @keyframes rise{to{opacity:1;transform:none}}
-.lede{margin-top:22px;max-width:34ch;font-size:clamp(18px,2vw,21px);line-height:1.45;color:var(--muted);
-  opacity:0;animation:rise .9s var(--ease) .7s forwards}
-.about{display:grid;grid-template-columns:160px minmax(0,1fr);gap:8px 32px;padding:32px 0 48px;margin-bottom:40px;border-top:1px solid var(--rule);border-bottom:1px solid var(--rule)}
-.eyebrow{font-family:var(--display);font-size:22px;font-weight:600;letter-spacing:-.02em;grid-row:span 2}
-.about p{grid-column:2;max-width:62ch;font-size:17px;line-height:1.6}
-.about p+p{color:var(--muted);font-size:15px}
-.gh{display:inline-flex;align-items:center;gap:10px;font-size:15px;font-weight:500;text-decoration:none;
-  padding:11px 18px 11px 14px;border-radius:99px;border:1.5px solid var(--rule);transition:all .3s var(--ease)}
-.gh svg{width:20px;height:20px}
-.gh:hover{background:var(--ink);color:var(--fog);border-color:var(--ink)}
-.gh:focus-visible{outline:3px solid var(--ink);outline-offset:3px}
+.lede{margin-top:28px;max-width:36ch;font-family:var(--display);font-size:clamp(22px,2.6vw,30px);font-weight:500;line-height:1.25;letter-spacing:-.015em;
+  opacity:0;animation:rise .9s var(--ease) .6s forwards}
+.sub{margin-top:14px;max-width:56ch;font-size:16px;line-height:1.6;color:var(--muted);opacity:0;animation:rise .9s var(--ease) .75s forwards}
+.sub a{color:var(--ink);text-decoration:underline;text-decoration-color:var(--rule);text-underline-offset:3px;text-decoration-thickness:1.5px}
+.sub a:hover{text-decoration-color:currentColor}
+.links{display:flex;flex-wrap:wrap;gap:10px;margin-top:28px;opacity:0;animation:rise .9s var(--ease) .9s forwards}
+.hlink{display:inline-flex;align-items:center;gap:9px;font-size:15px;font-weight:500;text-decoration:none;
+  padding:10px 17px 10px 14px;border-radius:99px;border:1.5px solid var(--rule);transition:background-color .25s var(--ease),color .25s var(--ease),border-color .25s var(--ease)}
+.hlink svg{width:18px;height:18px}
+.hlink:hover{background:var(--ink);color:var(--fog);border-color:var(--ink)}
+a:focus-visible{outline:3px solid var(--ink);outline-offset:3px;border-radius:6px}
+.hlink:focus-visible{border-radius:99px}
 
 /* ---------- Grid ---------- */
 .bento{display:grid;grid-template-columns:repeat(6,1fr);gap:16px}
 .c-atlas,.c-capital,.c-stepwise,.c-coach{height:480px}
-.c-atlas{grid-column:span 4}
-.c-capital{grid-column:span 2}
-.c-stepwise,.c-coach{grid-column:span 3}
+.c-atlas,.c-stepwise,.c-coach,.c-capital{grid-column:span 3}
 .section-head{grid-column:1/-1;display:flex;align-items:baseline;gap:14px;margin:0 0 4px}
-.section-head h3{font-family:var(--display);font-size:22px;font-weight:600;letter-spacing:-.02em}
+main>section+section{margin-top:56px}
+.section-head h2{font-family:var(--display);font-size:22px;font-weight:600;letter-spacing:-.02em}
 .section-head p{color:var(--muted);font-size:15px}
-.private-head{margin-top:40px}
-.c-photos,.c-chat{grid-column:span 3;height:240px}
+
 
 /* ---------- Card shell ---------- */
 .card{position:relative;display:block;overflow:hidden;border-radius:30px;text-decoration:none;isolation:isolate;
@@ -76,6 +89,18 @@ a{color:inherit}
 .card:hover,.card.is-active{transform:translateY(-6px)}
 .card:hover{box-shadow:0 30px 60px -30px var(--shadow,rgba(23,33,28,.45))}
 .card:focus-visible{outline:3px solid var(--ink);outline-offset:4px}
+.cover{position:absolute;inset:0;z-index:4;border-radius:inherit}
+.cover:focus-visible{outline:none}
+.card:has(.cover:focus-visible),.mini:has(.cover:focus-visible){outline:3px solid var(--ink);outline-offset:4px}
+.info{pointer-events:none}
+.code{pointer-events:auto;position:relative;z-index:5;font-weight:600;text-decoration:underline;text-underline-offset:2px;opacity:1}
+.code:focus-visible{outline:2px solid currentColor;outline-offset:2px;border-radius:4px}
+.badges{grid-column:1;display:flex;flex-wrap:wrap;gap:6px;margin-bottom:8px}
+.badge{display:inline-flex;align-items:center;gap:6px;font-size:11.5px;font-weight:600;letter-spacing:.01em;line-height:1.5;
+  padding:3px 10px;border-radius:99px;background:rgba(127,127,127,.16);backdrop-filter:blur(6px)}
+.badge.live i{width:6px;height:6px;border-radius:50%;background:#3DDC84;box-shadow:0 0 0 3px rgba(61,220,132,.2)}
+.badge.soon{opacity:.85}
+.badge.agent{background:transparent;border:1px solid currentColor;padding:2px 9px;opacity:.85}
 .card::after{content:"";position:absolute;inset:0;z-index:1;pointer-events:none;opacity:0;transition:opacity .4s;
   background:radial-gradient(420px circle at var(--mx,50%) var(--my,50%), var(--glow,rgba(255,255,255,.14)), transparent 60%)}
 .card:hover::after{opacity:1}
@@ -83,16 +108,16 @@ a{color:inherit}
 .info{position:absolute;left:0;right:0;bottom:0;z-index:2;padding:26px 28px 24px;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 18px;align-items:end}
 .info h2{font-family:var(--display);font-weight:650;font-size:32px;letter-spacing:-.03em;line-height:1;font-variation-settings:"wdth" 85;display:flex;align-items:center;flex-wrap:wrap;gap:8px 12px}
 .info p{grid-column:1;font-size:15px;line-height:1.45;max-width:46ch;opacity:.82}
-.info .domain{grid-column:1;font-size:13px;opacity:.6;margin-top:6px}
+.info .domain{grid-column:1;font-size:13px;opacity:.72;margin-top:6px}
 .tags{grid-column:1;list-style:none;display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}
 .tags li{font-size:11.5px;font-weight:600;letter-spacing:.01em;padding:3px 9px;border-radius:99px;
   border:1px solid currentColor;opacity:.7;line-height:1.5}
-.go{grid-column:2;grid-row:1/span 3;align-self:end;flex:none;width:48px;height:48px;border-radius:50%;display:grid;place-items:center;
+.go{grid-column:2;grid-row:1/span 5;align-self:end;flex:none;width:48px;height:48px;border-radius:50%;display:grid;place-items:center;
   border:1.5px solid currentColor;opacity:.55;
   transition:opacity .3s var(--ease),background-color .3s var(--ease),border-color .3s var(--ease),color .3s var(--ease)}
 .go svg{width:18px;height:18px;transition:transform .35s var(--ease)}
-.card:hover .go,.card.is-active .go,.card:focus-visible .go{opacity:1;background:var(--go-bg);color:var(--go-fg);border-color:var(--go-bg)}
-.card:hover .go svg,.card.is-active .go svg,.card:focus-visible .go svg{transform:translate(2px,-2px)}
+.card:hover .go,.card.is-active .go,.card:focus-within .go{opacity:1;background:var(--go-bg);color:var(--go-fg);border-color:var(--go-bg)}
+.card:hover .go svg,.card.is-active .go svg,.card:focus-within .go svg{transform:translate(2px,-2px)}
 
 /* =========================================================
    ATLAS — choropleth that re-ranks by priority
@@ -109,8 +134,6 @@ a{color:inherit}
 .chip{font-size:13px;font-weight:500;padding:7px 13px;border-radius:99px;background:var(--chip-bg);backdrop-filter:blur(6px);
   color:var(--chip-fg);border:1px solid var(--chip-line);transition:all .4s var(--ease)}
 .chip.on{background:var(--atlas-accent);color:#fff;border-color:var(--atlas-accent)}
-.legend{position:absolute;top:28px;right:28px;z-index:2;display:flex;align-items:center;gap:8px;font-size:12px;color:var(--chip-fg)}
-.legend i{width:90px;height:8px;border-radius:4px;background:linear-gradient(90deg,var(--atlas-lo),var(--atlas-accent))}
 .c-atlas .info{background:linear-gradient(transparent,var(--atlas-scrim) 40%)}
 
 /* =========================================================
@@ -207,86 +230,57 @@ a{color:inherit}
 .fc-cue.show{opacity:1;transform:none}
 .c-coach .info{background:linear-gradient(transparent,#120C12 40%)}
 
-/* =========================================================
-   PRIVATE — Photos & Chat
-   ========================================================= */
-.c-photos,.c-chat{border-radius:24px; --go-bg:var(--ink);--go-fg:var(--fog);--glow:rgba(255,255,255,.4)}
-.c-photos{color:var(--ink)}
-.c-chat{background:var(--chat-bg);color:var(--ink)}
-.c-photos .info,.c-chat .info{padding:22px 24px;right:auto;width:52%;top:0;align-content:end}
-.c-photos .info h2,.c-chat .info h2{font-size:26px}
-.lock{width:14px;height:14px;opacity:.6}
-/* Photos: a library timeline of illustrated "scenes" (no real images). Blurred at rest, sharpens on hover. */
-.c-photos{background:
-  radial-gradient(70% 90% at 100% 0%,var(--ph-glow1),transparent 60%),
-  radial-gradient(60% 80% at 70% 100%,var(--ph-glow2),transparent 60%),var(--photos-bg)}
-.ph{position:absolute;top:14px;right:14px;bottom:14px;width:44%;display:flex;flex-direction:column;gap:6px}
-.ph-head{display:flex;justify-content:space-between;align-items:center;font-size:11px;font-weight:600;color:var(--muted);padding:0 2px}
-.ph-head em{font-style:normal;padding:2px 8px;border-radius:99px;background:var(--chip-bg);border:1px solid var(--chip-line);
-  opacity:0;transform:translateY(-4px);transition:opacity .4s var(--ease),transform .4s var(--ease)}
-.ph-grid{flex:1;display:grid;grid-template-columns:repeat(4,1fr);grid-template-rows:repeat(3,1fr);gap:5px;min-height:0}
-.ph-grid i{position:relative;border-radius:9px;overflow:hidden;filter:blur(5px) saturate(.35);transform:scale(.96);
-  transition:filter .55s var(--ease),transform .55s var(--ease),box-shadow .3s var(--ease);transition-delay:calc(var(--d) * 45ms)}
-.ph-grid i.wide{grid-column:span 2;grid-row:span 2}
-.c-photos:hover .ph-grid i,.c-photos.is-active .ph-grid i{filter:none;transform:none}
-.c-photos:hover .ph-head em,.c-photos.is-active .ph-head em{opacity:1;transform:none}
-.ph-grid i.sel{box-shadow:0 0 0 2.5px var(--ph-sel)}
-.ph-grid i.sel::after{content:"";position:absolute;top:5px;left:5px;width:14px;height:14px;border-radius:50%;
-  background:var(--ph-sel) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M4 8.5l2.5 2.5L12 5.5' fill='none' stroke='white' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center/10px no-repeat}
-.ph-grid .vid::before{content:"\25B6  0:14";position:absolute;right:5px;bottom:5px;font:600 9px var(--body);color:#fff;padding:2px 6px;border-radius:99px;background:rgba(0,0,0,.45)}
-/* scenes */
-.s-sunset{background:radial-gradient(circle at 62% 58%,#FFE8A3 0 10%,transparent 11%),linear-gradient(#FF8E72,#FFC48A 58%,#3E5C8A 58.5%,#26406B)}
-.s-hills{background:linear-gradient(162deg,transparent 58%,#2F6B4F 58.5%),linear-gradient(22deg,transparent 52%,#5C9A6E 52.5%),linear-gradient(#9FD3F0,#E2F3FB)}
-.s-beach{background:linear-gradient(#8FD0F2 0 45%,#2C8FC2 45.5% 68%,#F3DDB0 68.5%)}
-.s-night{background:radial-gradient(circle at 70% 30%,#F4F1DA 0 9%,transparent 10%),radial-gradient(circle at 25% 40%,#fff 0 1.2%,transparent 2%),radial-gradient(circle at 45% 20%,#fff 0 1%,transparent 2%),linear-gradient(#1B2550,#3B3F86)}
-.s-city{background:linear-gradient(transparent 40%,rgba(0,0,0,.0) 40%),repeating-linear-gradient(90deg,#3D4A6B 0 14%,#56628A 14% 22%,#2E3856 22% 34%,#6A6FA0 34% 41%) bottom/100% 55% no-repeat,linear-gradient(#F7B2A0,#C98BC4)}
-.s-bloom{background:radial-gradient(circle at 50% 50%,#FFD36E 0 9%,transparent 10%),conic-gradient(from 0deg at 50% 50%,#F27BA2 0 12%,#F7A3BF 12% 25%,#F27BA2 25% 37%,#F7A3BF 37% 50%,#F27BA2 50% 62%,#F7A3BF 62% 75%,#F27BA2 75% 87%,#F7A3BF 87%);background-color:#8CC59A}
-.s-snow{background:linear-gradient(150deg,transparent 55%,#fff 55.5%),linear-gradient(30deg,transparent 48%,#DCE7F2 48.5%),linear-gradient(#A9C3E0,#E7EEF7)}
-.s-lake{background:linear-gradient(transparent 48%,rgba(255,255,255,.25) 48.5% 49.5%,transparent 50%),linear-gradient(#F6C7A5,#F2A48E 48%,#6E8FB5 50%,#4E6E96)}
-.s-forest{background:linear-gradient(transparent 60%,#24452F 60%),repeating-linear-gradient(90deg,#2F5E3E 0 8%,#3E7A50 8% 15%) bottom/100% 70% no-repeat,linear-gradient(#CFE8D6,#F1F7E9)}
-.chatbox{position:absolute;top:18px;right:18px;bottom:18px;width:44%;display:flex;flex-direction:column;justify-content:flex-end;gap:8px;
-  filter:saturate(.3);transition:filter .6s var(--ease)}
-.c-chat:hover .chatbox,.c-chat.is-active .chatbox{filter:none}
-.msg{font-size:13px;line-height:1.4;padding:9px 12px;border-radius:14px;max-width:92%}
-.msg.q{align-self:flex-end;background:#1F6E93;color:#fff;border-bottom-right-radius:4px;min-height:36px}
-.msg.a{align-self:flex-start;background:var(--bubble-a);color:var(--ink);border-bottom-left-radius:4px;opacity:0;transform:translateY(6px);transition:all .45s var(--ease)}
-.msg.a.show{opacity:1;transform:none}
-.src{display:flex;gap:6px;margin-top:6px}
-.src span{font-size:11px;font-weight:600;padding:3px 8px;border-radius:6px;background:var(--src-bg);color:var(--src-fg)}
-.caret{display:inline-block;width:1.5px;height:1em;background:#fff;vertical-align:-2px;margin-left:1px;animation:blink 1s infinite}
-
+.exp{display:grid;grid-template-columns:repeat(2,1fr);gap:16px}
+.mini{position:relative;display:flex;flex-direction:column;gap:6px;padding:22px 24px 24px;border-radius:24px;background:var(--card2);border:1px solid var(--rule);
+  transition:transform .4s var(--ease),border-color .3s var(--ease)}
+.mini:has(.cover):hover{transform:translateY(-4px);border-color:var(--ink)}
+.mini-top{display:flex;justify-content:space-between;align-items:center;margin-bottom:6px}
+.mini h3{font-family:var(--display);font-size:24px;font-weight:650;letter-spacing:-.02em;font-variation-settings:"wdth" 85}
+.mini p{color:var(--muted);font-size:15px;max-width:48ch}
+.mini .domain{font-size:13px;color:var(--muted);margin-top:4px}
+.mini .go{width:38px;height:38px}
+.mini .go svg{width:15px;height:15px}
+.mini:hover .go{opacity:1;background:var(--ink);color:var(--fog);border-color:var(--ink)}
+.mini:hover .go svg{transform:translate(2px,-2px)}
+.host{display:grid;grid-template-columns:260px minmax(0,1fr);gap:28px;align-items:center;padding:26px;border-radius:24px;background:var(--card2);border:1px solid var(--rule)}
+.host-art{display:flex;flex-direction:column;gap:10px}
+.rack{display:flex;flex-direction:column;gap:6px;padding:10px;border-radius:14px;background:var(--fog);border:1px solid var(--rule)}
+.rack i{position:relative;height:18px;border-radius:6px;background:var(--rule)}
+.rack i::before,.rack i::after{content:"";position:absolute;top:6px;width:6px;height:6px;border-radius:50%}
+.rack i::before{left:8px;background:var(--live);animation:blink 2.4s infinite}
+.rack i:nth-child(2)::before{animation-delay:.8s}.rack i:nth-child(3)::before{animation-delay:1.6s}
+.rack i::after{left:20px;background:var(--muted);opacity:.5}
+.svc{display:grid;grid-template-columns:repeat(2,1fr);gap:6px}
+.svc span{font-size:12px;font-weight:600;text-align:center;padding:6px 0;border-radius:9px;background:var(--fog);border:1px solid var(--rule);color:var(--muted)}
+.host-text p{font-size:17px;line-height:1.6;max-width:60ch}
+.host .tags{margin-top:14px}
+.host .tags li{opacity:.75}
 footer{margin:72px 0 40px;padding-top:22px;border-top:1px solid var(--rule);display:flex;justify-content:space-between;gap:16px;font-size:14px;color:var(--muted)}
 footer a{text-decoration:none;border-bottom:1px solid var(--rule)}
 
 /* ---------- Responsive ---------- */
 @media (max-width:980px){
-  .hero{grid-template-columns:1fr;gap:24px;padding-top:64px}
-  .bento{grid-template-columns:repeat(2,1fr)}
-  .c-atlas{grid-column:1/-1}
-  .c-capital,.c-stepwise{grid-column:span 1}
-  .c-coach{grid-column:1/-1}
-  .c-photos,.c-chat{grid-column:span 1}
+  .hero{padding-top:64px}
+  .bento{grid-template-columns:1fr}
+  .bento>*{grid-column:1/-1 !important}
 }
 @media (max-width:640px){
   .wrap{padding:0 16px}
-  .about{grid-template-columns:1fr;padding:24px 0 32px;margin-bottom:28px}
-  .eyebrow{grid-row:auto}
-  .about p{grid-column:1}
   .bento{grid-template-columns:1fr;gap:14px}
   .bento>*{grid-column:1/-1 !important}
-  .c-photos,.c-chat{height:320px}
-  .c-photos .info,.c-chat .info{width:100%;top:auto}
-  .ph,.chatbox{left:16px;right:16px;width:auto;top:16px;bottom:auto;height:46%}
-  .chatbox{justify-content:flex-start}
+  .hero{padding:56px 0 40px}
+  .exp{grid-template-columns:1fr;gap:14px}
+  .host{grid-template-columns:1fr;padding:20px}
+  main>section+section{margin-top:44px}
   .info h2{font-size:28px}
-  .legend{display:none}
+  .c-atlas,.c-capital,.c-stepwise,.c-coach{height:540px}
   .fc-score{display:none}
   .fc-svg{height:250px}
   footer{flex-direction:column}
 }
 @media (prefers-reduced-motion:reduce){
   *,*::before,*::after{animation:none !important;transition:none !important}
-  .hero h1 .l,.lede{opacity:1;transform:none}
+  .hero h1 .l,.lede,.sub,.links{opacity:1;transform:none}
   .cp-geo{opacity:1;transform:none}.cp-chart{opacity:0}
   .cp-map circle.hl{fill:var(--c)}
 }
@@ -296,81 +290,45 @@ footer a{text-decoration:none;border-bottom:1px solid var(--rule)}
 <div class="wrap">
 
 <header class="hero">
-  <div class="hero-text">
-    <h1 aria-label="Ankur Zilpelwar"><span>Ankur</span><span>Zilpelwar</span></h1>
-    <p class="lede">I design, build and run my own apps, from the first sketch to the server they live on.</p>
-  </div>
-  <a class="gh" href="https://github.com/azilpelwar" target="_blank" rel="noopener noreferrer">
-    <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 .5a11.5 11.5 0 0 0-3.64 22.41c.58.1.79-.25.79-.56v-2c-3.2.7-3.88-1.37-3.88-1.37-.53-1.33-1.28-1.69-1.28-1.69-1.05-.71.08-.7.08-.7 1.16.08 1.77 1.19 1.77 1.19 1.03 1.77 2.7 1.26 3.36.96.1-.75.4-1.26.73-1.55-2.55-.29-5.24-1.28-5.24-5.68 0-1.26.45-2.28 1.19-3.09-.12-.29-.52-1.46.11-3.04 0 0 .97-.31 3.17 1.18a11 11 0 0 1 5.77 0c2.2-1.49 3.17-1.18 3.17-1.18.63 1.58.23 2.75.11 3.04.74.81 1.19 1.83 1.19 3.09 0 4.41-2.69 5.38-5.25 5.67.41.36.78 1.06.78 2.14v3.17c0 .31.21.67.8.56A11.5 11.5 0 0 0 12 .5Z"/></svg>
-    azilpelwar
-  </a>
+  <h1 aria-label="Ankur Zilpelwar"><span>Ankur</span><span>Zilpelwar</span></h1>
+  <p class="lede">Software engineer in Toronto. I build and host small apps for things I need day to day.</p>
+  <p class="sub">Most of these apps were built by coding agents inside my own agent harness. I write the spec, make the product calls, review and deploy.</p>
+  <nav class="links" aria-label="Contact">
+    <a class="hlink" href="https://github.com/azilpelwar" target="_blank" rel="noopener noreferrer">
+      <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 .5a11.5 11.5 0 0 0-3.64 22.41c.58.1.79-.25.79-.56v-2c-3.2.7-3.88-1.37-3.88-1.37-.53-1.33-1.28-1.69-1.28-1.69-1.05-.71.08-.7.08-.7 1.16.08 1.77 1.19 1.77 1.19 1.03 1.77 2.7 1.26 3.36.96.1-.75.4-1.26.73-1.55-2.55-.29-5.24-1.28-5.24-5.68 0-1.26.45-2.28 1.19-3.09-.12-.29-.52-1.46.11-3.04 0 0 .97-.31 3.17 1.18a11 11 0 0 1 5.77 0c2.2-1.49 3.17-1.18 3.17-1.18.63 1.58.23 2.75.11 3.04.74.81 1.19 1.83 1.19 3.09 0 4.41-2.69 5.38-5.25 5.67.41.36.78 1.06.78 2.14v3.17c0 .31.21.67.8.56A11.5 11.5 0 0 0 12 .5Z"/></svg>GitHub</a>
+    <a class="hlink" href="https://www.linkedin.com/in/ankurz/" target="_blank" rel="noopener noreferrer">
+      <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M4.98 3.5a2.5 2.5 0 1 1 0 5 2.5 2.5 0 0 1 0-5ZM3 9.75h4V21H3V9.75Zm6.5 0h3.8v1.6h.06c.53-1 1.83-2.05 3.77-2.05 4.03 0 4.77 2.6 4.77 6V21h-4v-5.1c0-1.22-.02-2.78-1.7-2.78-1.7 0-1.96 1.33-1.96 2.7V21h-4V9.75Z"/></svg>LinkedIn</a>
+    <!-- Email link: add once an address is chosen -->
+  </nav>
 </header>
 
-<section class="about" aria-labelledby="about-h">
-  <h3 id="about-h" class="eyebrow">About</h3>
-  <p>I&rsquo;m a software engineer based in the Toronto area. I like small, focused products that do one job well, and I take each one the whole way: design, code, testing and hosting.</p>
-  <p>These are the apps I&rsquo;ve built so far. Each card opens the app in a new tab.</p>
-</section>
-
-<main class="bento" id="projects">
+<main>
+<section class="bento" id="apps" aria-labelledby="apps-h">
   <div class="section-head">
-    <h3>Projects</h3>
-    <p>Open to everyone</p>
+    <h2 id="apps-h">Apps</h2>
   </div>
-
   <!-- ATLAS -->
-  <a class="card c-atlas" href="https://atlas.zilpelwar.com" target="_blank" rel="noopener noreferrer" data-card="atlas">
+  <article class="card c-atlas" data-card="atlas">
+    <a class="cover" href="https://atlas.zilpelwar.com" target="_blank" rel="noopener noreferrer" aria-label="GTA Atlas: open the app in a new tab"></a>
     <div class="stage" aria-hidden="true">
       <svg id="atlasMap" viewBox="0 0 760 460" preserveAspectRatio="xMidYMid slice"></svg>
       <div class="chips" id="atlasChips">
         <span class="chip on">Schools</span><span class="chip">Transit</span><span class="chip">Parks</span><span class="chip">Quiet streets</span>
       </div>
-      <div class="legend">Weak match <i></i> Strong</div>
     </div>
     <div class="info">
+      <div class="badges"><span class="badge live"><i></i>Live</span><span class="badge agent">Agent-built</span></div>
       <h2>GTA Atlas</h2>
-      <p>Find the GTA neighbourhood that fits what you care about.</p>
+      <p>Compare neighbourhoods in Toronto, Mississauga, Brampton and Durham using public data.</p>
       <span class="domain">atlas.zilpelwar.com</span>
       <ul class="tags" aria-label="Built with"><li>React</li><li>MapLibre</li><li>Fastify</li><li>PostGIS</li></ul>
-      <span class="go"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M7 17 17 7M9 7h8v8"/></svg></span>
+      <span class="go" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M7 17 17 7M9 7h8v8"/></svg></span>
     </div>
-  </a>
-
-  <!-- CAPITALPULSE -->
-  <a class="card c-capital" href="https://capitalpulse.app" target="_blank" rel="noopener noreferrer" data-card="capital">
-    <div class="stage" aria-hidden="true">
-      <div class="cp-top">
-        <div class="cp-seg" id="cpSeg"><b class="on">USD</b><b>CAD</b><b>INR</b></div>
-        <div class="cp-label">Net worth, all brokers</div>
-        <div class="cp-value" id="cpValue">$248,310</div>
-        <div class="cp-delta">+4.2% this quarter</div>
-      </div>
-      <svg class="cp-chart" viewBox="0 0 300 150" preserveAspectRatio="none">
-        <defs><linearGradient id="cpg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#7AA8FF" stop-opacity=".35"/><stop offset="1" stop-color="#7AA8FF" stop-opacity="0"/></linearGradient></defs>
-        <path class="a" id="cpArea"/>
-        <path class="l" id="cpLine"/>
-      </svg>
-      <div class="cp-geo">
-        <div class="cp-q">Where is my money invested?</div>
-        <svg class="cp-map" id="cpMap" viewBox="0 0 350 128"></svg>
-        <div class="cp-legend">
-          <span style="--c:#7AA8FF"><i></i>United States <b>48%</b></span>
-          <span style="--c:#4CD9A0"><i></i>Canada <b>31%</b></span>
-          <span style="--c:#F5C76B"><i></i>India <b>21%</b></span>
-        </div>
-      </div>
-    </div>
-    <div class="info">
-      <h2>CapitalPulse</h2>
-      <p>Every account across Canada, the US and India, in one currency.</p>
-      <span class="domain">capitalpulse.app</span>
-      <ul class="tags" aria-label="Built with"><li>React</li><li>Plaid</li><li>AWS Bedrock</li><li>Postgres</li></ul>
-      <span class="go"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M7 17 17 7M9 7h8v8"/></svg></span>
-    </div>
-  </a>
+  </article>
 
   <!-- STEPWISE -->
-  <a class="card c-stepwise" href="https://stepwise.zilpelwar.com" target="_blank" rel="noopener noreferrer" data-card="stepwise">
+  <article class="card c-stepwise" data-card="stepwise">
+    <a class="cover" href="https://stepwise.zilpelwar.com" target="_blank" rel="noopener noreferrer" aria-label="Stepwise: open the app in a new tab"></a>
     <div class="stage" aria-hidden="true">
       <div class="sw">
         <div class="sw-head"><strong>Two Sum</strong><span>target = 18</span></div>
@@ -380,16 +338,18 @@ footer a{text-decoration:none;border-bottom:1px solid var(--rule)}
       </div>
     </div>
     <div class="info">
+      <div class="badges"><span class="badge soon">Coming soon</span><span class="badge agent">Agent-built</span></div>
       <h2>Stepwise</h2>
-      <p>Coding-interview problems, animated one step at a time.</p>
+      <p>Animated, step-by-step walkthroughs of classic coding-interview problems.</p>
       <span class="domain">stepwise.zilpelwar.com</span>
       <ul class="tags" aria-label="Built with"><li>React</li><li>TypeScript</li><li>Fastify</li><li>Postgres</li></ul>
-      <span class="go"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M7 17 17 7M9 7h8v8"/></svg></span>
+      <span class="go" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M7 17 17 7M9 7h8v8"/></svg></span>
     </div>
-  </a>
+  </article>
 
-  <!-- HEALTH -->
-  <a class="card c-coach" href="https://health.zilpelwar.com" target="_blank" rel="noopener noreferrer" data-card="coach">
+  <!-- PULSEWISE -->
+  <article class="card c-coach" data-card="coach">
+    <a class="cover" href="https://health.zilpelwar.com" target="_blank" rel="noopener noreferrer" aria-label="Pulsewise: open the app in a new tab"></a>
     <div class="stage" aria-hidden="true">
       <div class="fc-hud">
         <div class="fc-ring">
@@ -439,55 +399,91 @@ footer a{text-decoration:none;border-bottom:1px solid var(--rule)}
       </svg>
     </div>
     <div class="info">
-      <h2>Health</h2>
-      <p>Fitness first: your webcam checks your form and counts your reps.</p>
+      <div class="badges"><span class="badge soon">Coming soon</span><span class="badge agent">Agent-built</span></div>
+      <h2>Pulsewise</h2>
+      <p>A browser fitness coach that tracks your pose on-device, counts reps and corrects form. Video never leaves your device.</p>
       <span class="domain">health.zilpelwar.com</span>
       <ul class="tags" aria-label="Built with"><li>React</li><li>MediaPipe</li><li>Fastify</li><li>Postgres</li></ul>
-      <span class="go"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M7 17 17 7M9 7h8v8"/></svg></span>
+      <span class="go" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M7 17 17 7M9 7h8v8"/></svg></span>
     </div>
-  </a>
+  </article>
 
-  <div class="section-head private-head">
-    <h3>Family</h3>
-    <p>Sign-in required</p>
-  </div>
-
-  <!-- PHOTOS -->
-  <a class="card c-photos" href="https://photos.zilpelwar.com" target="_blank" rel="noopener noreferrer" data-card="photos">
+  <!-- CAPITALPULSE -->
+  <article class="card c-capital" data-card="capital">
+    <a class="cover" href="https://capitalpulse.app" target="_blank" rel="noopener noreferrer" aria-label="CapitalPulse: open the app in a new tab"></a>
     <div class="stage" aria-hidden="true">
-      <div class="ph">
-        <div class="ph-head"><span id="phDate">Today</span><em id="phTag">Memories · 1 year ago</em></div>
-        <div class="ph-grid" id="phGrid"></div>
+      <div class="cp-top">
+        <div class="cp-seg" id="cpSeg"><b class="on">USD</b><b>CAD</b><b>INR</b></div>
+        <div class="cp-label">Net worth, all brokers</div>
+        <div class="cp-value" id="cpValue">$248,310</div>
+        <div class="cp-delta">+4.2% this quarter</div>
       </div>
-    </div>
-    <div class="info">
-      <h2>Photos <svg class="lock" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg></h2>
-      <p>Family photos and videos.</p>
-      <span class="go"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M7 17 17 7M9 7h8v8"/></svg></span>
-    </div>
-  </a>
-
-  <!-- CHAT -->
-  <a class="card c-chat" href="https://chat.zilpelwar.com" target="_blank" rel="noopener noreferrer" data-card="chat">
-    <div class="stage" aria-hidden="true">
-      <div class="chatbox">
-        <div class="msg q" id="chatQ">Where's the dishwasher warranty?</div>
-        <div class="msg a" id="chatA">It's in Documents. Coverage runs until March 2028.
-          <div class="src"><span>Warranty.pdf</span><span>Receipt photo</span></div>
+      <svg class="cp-chart" viewBox="0 0 300 150" preserveAspectRatio="none">
+        <defs><linearGradient id="cpg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#7AA8FF" stop-opacity=".35"/><stop offset="1" stop-color="#7AA8FF" stop-opacity="0"/></linearGradient></defs>
+        <path class="a" id="cpArea"/>
+        <path class="l" id="cpLine"/>
+      </svg>
+      <div class="cp-geo">
+        <div class="cp-q">Where is my money invested?</div>
+        <svg class="cp-map" id="cpMap" viewBox="0 0 350 128"></svg>
+        <div class="cp-legend">
+          <span style="--c:#7AA8FF"><i></i>United States <b>48%</b></span>
+          <span style="--c:#4CD9A0"><i></i>Canada <b>31%</b></span>
+          <span style="--c:#F5C76B"><i></i>India <b>21%</b></span>
         </div>
       </div>
     </div>
     <div class="info">
-      <h2>Chat <svg class="lock" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg></h2>
-      <p>Ask anything about family documents and photos.</p>
-      <span class="go"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M7 17 17 7M9 7h8v8"/></svg></span>
+      <div class="badges"><span class="badge live"><i></i>Live</span></div>
+      <h2>CapitalPulse</h2>
+      <p>One view of investments across Canadian, US and Indian brokers, with an AI assistant.</p>
+      <span class="domain">capitalpulse.app · <a class="code" href="https://github.com/azilpelwar/capitalpulse-web" target="_blank" rel="noopener noreferrer">Code</a></span>
+      <ul class="tags" aria-label="Built with"><li>React</li><li>Plaid</li><li>AWS Bedrock</li><li>Postgres</li></ul>
+      <span class="go" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M7 17 17 7M9 7h8v8"/></svg></span>
     </div>
-  </a>
+  </article>
+
+</section>
+
+<section class="exp" aria-labelledby="exp-h">
+  <div class="section-head">
+    <h2 id="exp-h">Experiments</h2>
+  </div>
+  <article class="mini">
+    <a class="cover" href="https://github.com/azilpelwar/gatehouse" target="_blank" rel="noopener noreferrer" aria-label="Gatehouse: open the repository on GitHub in a new tab"></a>
+    <div class="mini-top"><span class="badge">Hackathon · Dec 2026</span><span class="go" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M7 17 17 7M9 7h8v8"/></svg></span></div>
+    <h3>Gatehouse</h3>
+    <p>Ticketing API built in one day at the Antler x Medina hackathon.</p>
+    <span class="domain">github.com/azilpelwar/gatehouse</span>
+  </article>
+  <article class="mini">
+    <div class="mini-top"><span class="badge">Private repo</span></div>
+    <h3>TicketDrop</h3>
+    <p>An earlier event-ticketing API, my first build with the harness.</p>
+  </article>
+</section>
+
+<section class="selfhost" aria-labelledby="sh-h">
+  <div class="section-head">
+    <h2 id="sh-h">Self-hosted</h2>
+  </div>
+  <div class="host">
+    <div class="host-art" aria-hidden="true">
+      <div class="rack"><i></i><i></i><i></i></div>
+      <div class="svc"><span>Apps</span><span>Photos</span><span>Documents</span><span>Chat</span></div>
+    </div>
+    <div class="host-text">
+      <p>My home server runs these apps plus private family tools: a photo library, a document archive and a chat assistant over them.</p>
+      <ul class="tags" aria-label="Runs on"><li>Hetzner</li><li>Docker</li><li>Nginx Proxy Manager</li><li>Cloudflare</li><li>Immich</li><li>Paperless-ngx</li></ul>
+    </div>
+  </div>
+</section>
+
 </main>
 
 <footer>
   <span>© <span id="yr"></span> Ankur Zilpelwar. Built in Mississauga, Ontario.</span>
-  <a href="https://github.com/azilpelwar" target="_blank" rel="noopener noreferrer">github.com/azilpelwar</a>
+  <span>Last updated <time datetime="2026-12-08">8 December 2026</time></span>
 </footer>
 </div>
 
@@ -704,47 +700,6 @@ document.querySelectorAll('.card').forEach(c => {
   };
 })();
 
-/* ---------------- PHOTOS ---------------- */
-(() => {
-  const grid = document.getElementById('phGrid'), date = document.getElementById('phDate'), tag = document.getElementById('phTag');
-  const scenes = ['sunset wide', 'hills', 'night', 'beach vid', 'bloom', 'city', 'snow', 'lake', 'forest vid'];
-  const tiles = scenes.map((sc, i) => {
-    const [name, ...mods] = sc.split(' ');
-    const t = document.createElement('i'); t.className = 's-' + name + ' ' + mods.join(' ');
-    t.style.setProperty('--d', i); grid.appendChild(t); return t;
-  });
-  const views = [['Today', 'Memories · 1 year ago'], ['Last weekend', 'People · 3'], ['Summer 2025', 'Places · Muskoka']];
-  let timer = null, k = 0;
-  const step = () => {
-    tiles.forEach(t => t.classList.remove('sel'));
-    tiles[[0, 4, 7][k % 3]].classList.add('sel');
-    [date.textContent, tag.textContent] = views[k % 3]; k++;
-  };
-  behaviours.photos = {
-    on() { if (reduce || timer) return; k = 0; step(); timer = setInterval(step, 1600); },
-    off() { clearInterval(timer); timer = null; tiles.forEach(t => t.classList.remove('sel')); [date.textContent, tag.textContent] = views[0]; }
-  };
-})();
-
-/* ---------------- CHAT ---------------- */
-(() => {
-  const q = document.getElementById('chatQ'), a = document.getElementById('chatA');
-  const text = q.textContent; let timers = [];
-  behaviours.chat = {
-    on() {
-      if (reduce || timers.length) return;
-      a.classList.remove('show'); q.innerHTML = '<span class="caret"></span>';
-      let i = 0;
-      const t = setInterval(() => {
-        i++; q.innerHTML = text.slice(0, i) + '<span class="caret"></span>';
-        if (i >= text.length) { clearInterval(t); q.textContent = text; timers.push(setTimeout(() => a.classList.add('show'), 500)); }
-      }, 38);
-      timers.push(t);
-    },
-    off() { timers.forEach(t => { clearInterval(t); clearTimeout(t); }); timers = []; q.textContent = text; a.classList.remove('show'); }
-  };
-})();
-
 /* ---------------- Wiring: hover on desktop, in-view on touch ---------------- */
 const cards = [...document.querySelectorAll('[data-card]')];
 if (touch) {
@@ -759,11 +714,10 @@ if (touch) {
     const b = behaviours[c.dataset.card];
     c.addEventListener('mouseenter', () => b.on());
     c.addEventListener('mouseleave', () => b.off());
-    c.addEventListener('focus', () => b.on());
-    c.addEventListener('blur', () => b.off());
+    c.addEventListener('focusin', () => b.on());
+    c.addEventListener('focusout', () => b.off());
   });
 }
-if (reduce) { behaviours.chat.off(); document.getElementById('chatA').classList.add('show'); }
 })();
 </script>
 </body>
