@@ -225,7 +225,7 @@ main>section+section{margin-top:56px}
 .pb-rec{display:inline-flex;align-items:center;gap:7px;font-weight:600;color:#E3F7F4}
 .pb-rec i{width:8px;height:8px;border-radius:50%;background:#FF6B6B;animation:blink 1.6s ease-in-out infinite}
 @keyframes blink{50%{opacity:.25}}
-.pb-call{position:relative;height:200px;border-radius:20px;background:#0E3336;border:1px solid rgba(255,255,255,.14);overflow:hidden;
+.pb-call{position:relative;height:170px;border-radius:20px;background:#0E3336;border:1px solid rgba(255,255,255,.14);overflow:hidden;
   box-shadow:0 18px 40px -18px rgba(0,0,0,.7)}
 .pb-photo{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 30%}
 .pb-call::after{content:"";position:absolute;inset:0;background:linear-gradient(transparent 60%,rgba(8,26,28,.55))}
@@ -244,6 +244,9 @@ main>section+section{margin-top:56px}
 .pb-q span{display:block;font-size:11.5px;font-weight:600;letter-spacing:.04em;text-transform:uppercase;color:#6EE7D8;margin-bottom:4px}
 .c-prep .info{background:linear-gradient(transparent,#0B2A2C 34%)}
 .c-prep .info>*{grid-column:1}
+.pb-feats{margin:8px 0 2px;gap:6px;font-size:14px}
+.pb-feats li{color:#CFEFEA}
+.pb-feats li::before{background:#6EE7D8}
 
 /* =========================================================
    HEALTH — on-device pose tracking, rep ring, form score
@@ -342,6 +345,7 @@ footer a{text-decoration:none;border-bottom:1px solid var(--rule)}
   .featured .info{padding:4px 22px 24px}
   .fc-score{display:none}
   .pb-call{height:132px}
+  .c-prep{height:600px !important}
   .pb-q{font-size:13px;padding:10px 12px}
   .fc-svg{height:250px}
   footer{flex-direction:column}
@@ -432,7 +436,11 @@ footer a{text-decoration:none;border-bottom:1px solid var(--rule)}
     <div class="info">
       <div class="badges"><span class="badge soon">Coming soon</span><span class="badge agent">Agent-built</span></div>
       <h2>Prepboldly</h2>
-      <p>An AI interview coach: practise out loud with a video avatar that asks the questions and gives feedback on your answers.</p>
+      <p>An AI interview coach on video: practise answering out loud.</p>
+      <ul class="feats pb-feats">
+        <li>No judgement: practise as often as you like, in private</li>
+        <li>Clear feedback on what to improve in every answer</li>
+      </ul>
       <span class="domain">prepboldly.com</span>
     </div>
   </article>
