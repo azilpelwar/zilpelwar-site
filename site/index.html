@@ -215,20 +215,22 @@ main>section+section{margin-top:56px}
 /* =========================================================
    PREPBOLDLY — AI interview coach with a video avatar
    ========================================================= */
-.c-prep{background:radial-gradient(70% 55% at 50% 30%,rgba(110,231,216,.16),transparent 70%),#0B2A2C;color:#E3F7F4;
+.c-prep{background:
+    radial-gradient(55% 45% at 85% 8%,rgba(255,176,102,.30),transparent 70%),
+    radial-gradient(60% 50% at 10% 40%,rgba(110,231,216,.22),transparent 70%),
+    linear-gradient(160deg,#0E3A3C 0%,#0A2426 55%,#081A1C 100%);color:#E3F7F4;
   --shadow:rgba(11,42,44,.7);--glow:rgba(110,231,216,.12)}
 .pb{position:absolute;top:24px;left:24px;right:24px;display:grid;gap:14px}
 .pb-top{display:flex;justify-content:space-between;align-items:center;font-size:12.5px;color:#9CC9C3}
 .pb-rec{display:inline-flex;align-items:center;gap:7px;font-weight:600;color:#E3F7F4}
 .pb-rec i{width:8px;height:8px;border-radius:50%;background:#FF6B6B;animation:blink 1.6s ease-in-out infinite}
 @keyframes blink{50%{opacity:.25}}
-.pb-call{position:relative;height:200px;border-radius:20px;background:linear-gradient(160deg,#134246,#0E3336);border:1px solid rgba(255,255,255,.08);overflow:hidden}
-.pb-avatar{position:absolute;left:50%;top:22px;transform:translateX(-50%);width:120px;height:150px}
-.pb-avatar .face{fill:#F2D3B8}.pb-avatar .hair{fill:#2B1E1A}.pb-avatar .body{fill:#6EE7D8;opacity:.85}
-.pb-avatar .eye{fill:#2B1E1A;transform-origin:center 58px;animation:blinkeye 4s infinite}
-@keyframes blinkeye{0%,46%,50%,100%{transform:scaleY(1)}48%{transform:scaleY(.1)}}
-.pb-avatar .mouth{fill:#8A3B3B;transform-box:fill-box;transform-origin:center;animation:talk .42s ease-in-out infinite alternate}
-@keyframes talk{from{transform:scaleY(.25)}to{transform:scaleY(1)}}
+.pb-call{position:relative;height:200px;border-radius:20px;background:#0E3336;border:1px solid rgba(255,255,255,.14);overflow:hidden;
+  box-shadow:0 18px 40px -18px rgba(0,0,0,.7)}
+.pb-photo{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 30%}
+.pb-call::after{content:"";position:absolute;inset:0;background:linear-gradient(transparent 60%,rgba(8,26,28,.55))}
+.pb-call>.pb-wave,.pb-call>.pb-you{z-index:1}
+.pb-you{backdrop-filter:blur(6px)}
 .pb-you{position:absolute;right:12px;bottom:12px;width:74px;height:52px;border-radius:12px;background:#1E5357;border:1px solid rgba(255,255,255,.12);
   display:grid;place-items:center;font-size:11px;font-weight:600;color:#BFE6E0}
 .pb-wave{position:absolute;left:14px;bottom:16px;display:flex;align-items:flex-end;gap:3px;height:22px}
@@ -340,7 +342,6 @@ footer a{text-decoration:none;border-bottom:1px solid var(--rule)}
   .featured .info{padding:4px 22px 24px}
   .fc-score{display:none}
   .pb-call{height:132px}
-  .pb-avatar{top:14px;width:84px;height:105px}
   .pb-q{font-size:13px;padding:10px 12px}
   .fc-svg{height:250px}
   footer{flex-direction:column}
@@ -415,6 +416,27 @@ footer a{text-decoration:none;border-bottom:1px solid var(--rule)}
       <span class="go" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M7 17 17 7M9 7h8v8"/></svg></span>
     </div>
   </article>
+  <!-- PREPBOLDLY (no live link yet: prepboldly.com is not serving the app) -->
+  <article class="card c-prep">
+    <div class="stage" aria-hidden="true">
+      <div class="pb">
+        <div class="pb-top"><span>Mock interview · Behavioural</span><span class="pb-rec"><i></i>Rec</span></div>
+        <div class="pb-call">
+          <img class="pb-photo" src="/prepboldly-coach.jpg" alt="" width="1024" height="576" loading="lazy" decoding="async">
+          <div class="pb-wave"><i></i><i></i><i></i><i></i><i></i></div>
+          <div class="pb-you">You</div>
+        </div>
+        <div class="pb-q"><span>Coach asks</span>Tell me about a time you disagreed with a teammate. What did you do?</div>
+      </div>
+    </div>
+    <div class="info">
+      <div class="badges"><span class="badge soon">Coming soon</span><span class="badge agent">Agent-built</span></div>
+      <h2>Prepboldly</h2>
+      <p>An AI interview coach: practise out loud with a video avatar that asks the questions and gives feedback on your answers.</p>
+      <span class="domain">prepboldly.com</span>
+    </div>
+  </article>
+
   <!-- ATLAS -->
   <article class="card c-atlas" data-card="atlas">
     <a class="cover" href="https://atlas.zilpelwar.com" target="_blank" rel="noopener noreferrer" aria-label="GTA Atlas: open the app in a new tab"></a>
@@ -430,27 +452,6 @@ footer a{text-decoration:none;border-bottom:1px solid var(--rule)}
       <p>Compare neighbourhoods in Toronto, Mississauga, Brampton and Durham using public data.</p>
       <span class="domain">atlas.zilpelwar.com · <a class="code" href="https://github.com/azilpelwar/gta-atlas" target="_blank" rel="noopener noreferrer">Code</a></span>
       <ul class="tags" aria-label="Built with"><li>React</li><li>MapLibre</li><li>Fastify</li><li>PostGIS</li></ul>
-      <span class="go" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M7 17 17 7M9 7h8v8"/></svg></span>
-    </div>
-  </article>
-
-  <!-- STEPWISE -->
-  <article class="card c-stepwise" data-card="stepwise">
-    <a class="cover" href="https://stepwise.zilpelwar.com" target="_blank" rel="noopener noreferrer" aria-label="Stepwise: open the app in a new tab"></a>
-    <div class="stage" aria-hidden="true">
-      <div class="sw">
-        <div class="sw-head"><strong>Two Sum</strong><span>target = 18</span></div>
-        <div class="sw-cells" id="swCells"></div>
-        <div class="sw-seen" id="swSeen"><span>seen</span></div>
-        <div class="sw-line" id="swLine">Hash map approach</div>
-      </div>
-    </div>
-    <div class="info">
-      <div class="badges"><span class="badge live"><i></i>Live</span><span class="badge agent">Agent-built</span></div>
-      <h2>Stepwise</h2>
-      <p>Animated, step-by-step walkthroughs of classic coding-interview problems.</p>
-      <span class="domain">stepwise.zilpelwar.com · <a class="code" href="https://github.com/azilpelwar/stepwise" target="_blank" rel="noopener noreferrer">Code</a></span>
-      <ul class="tags" aria-label="Built with"><li>React</li><li>TypeScript</li><li>Fastify</li><li>Postgres</li><li>GitHub Pages</li></ul>
       <span class="go" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M7 17 17 7M9 7h8v8"/></svg></span>
     </div>
   </article>
@@ -516,30 +517,24 @@ footer a{text-decoration:none;border-bottom:1px solid var(--rule)}
     </div>
   </article>
 
-  <!-- PREPBOLDLY (no live link yet: prepboldly.com is not serving the app) -->
-  <article class="card c-prep">
+  <!-- STEPWISE -->
+  <article class="card c-stepwise" data-card="stepwise">
+    <a class="cover" href="https://stepwise.zilpelwar.com" target="_blank" rel="noopener noreferrer" aria-label="Stepwise: open the app in a new tab"></a>
     <div class="stage" aria-hidden="true">
-      <div class="pb">
-        <div class="pb-top"><span>Mock interview · Behavioural</span><span class="pb-rec"><i></i>Rec</span></div>
-        <div class="pb-call">
-          <svg class="pb-avatar" viewBox="0 0 120 150">
-            <path class="body" d="M14 150c4-30 22-44 46-44s42 14 46 44Z"/>
-            <ellipse class="face" cx="60" cy="62" rx="30" ry="36"/>
-            <path class="hair" d="M29 58c-2-26 14-40 32-40s32 12 30 40c-6-12-18-18-31-18S36 46 29 58Z"/>
-            <circle class="eye" cx="49" cy="60" r="3.2"/><circle class="eye" cx="71" cy="60" r="3.2"/>
-            <ellipse class="mouth" cx="60" cy="82" rx="8" ry="4.5"/>
-          </svg>
-          <div class="pb-wave"><i></i><i></i><i></i><i></i><i></i></div>
-          <div class="pb-you">You</div>
-        </div>
-        <div class="pb-q"><span>Coach asks</span>Tell me about a time you disagreed with a teammate. What did you do?</div>
+      <div class="sw">
+        <div class="sw-head"><strong>Two Sum</strong><span>target = 18</span></div>
+        <div class="sw-cells" id="swCells"></div>
+        <div class="sw-seen" id="swSeen"><span>seen</span></div>
+        <div class="sw-line" id="swLine">Hash map approach</div>
       </div>
     </div>
     <div class="info">
-      <div class="badges"><span class="badge soon">Coming soon</span><span class="badge agent">Agent-built</span></div>
-      <h2>Prepboldly</h2>
-      <p>An AI interview coach: practise out loud with a video avatar that asks the questions and gives feedback on your answers.</p>
-      <span class="domain">prepboldly.com</span>
+      <div class="badges"><span class="badge live"><i></i>Live</span><span class="badge agent">Agent-built</span></div>
+      <h2>Stepwise</h2>
+      <p>Animated, step-by-step walkthroughs of classic coding-interview problems.</p>
+      <span class="domain">stepwise.zilpelwar.com · <a class="code" href="https://github.com/azilpelwar/stepwise" target="_blank" rel="noopener noreferrer">Code</a></span>
+      <ul class="tags" aria-label="Built with"><li>React</li><li>TypeScript</li><li>Fastify</li><li>Postgres</li><li>GitHub Pages</li></ul>
+      <span class="go" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M7 17 17 7M9 7h8v8"/></svg></span>
     </div>
   </article>
 
