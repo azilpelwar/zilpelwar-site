@@ -225,7 +225,7 @@ main>section+section{margin-top:56px}
 .pb-rec{display:inline-flex;align-items:center;gap:7px;font-weight:600;color:#E3F7F4}
 .pb-rec i{width:8px;height:8px;border-radius:50%;background:#FF6B6B;animation:blink 1.6s ease-in-out infinite}
 @keyframes blink{50%{opacity:.25}}
-.pb-call{position:relative;height:200px;border-radius:20px;background:#0E3336;border:1px solid rgba(255,255,255,.14);overflow:hidden;
+.pb-call{position:relative;height:170px;border-radius:20px;background:#0E3336;border:1px solid rgba(255,255,255,.14);overflow:hidden;
   box-shadow:0 18px 40px -18px rgba(0,0,0,.7)}
 .pb-photo{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 30%}
 .pb-call::after{content:"";position:absolute;inset:0;background:linear-gradient(transparent 60%,rgba(8,26,28,.55))}
@@ -244,6 +244,9 @@ main>section+section{margin-top:56px}
 .pb-q span{display:block;font-size:11.5px;font-weight:600;letter-spacing:.04em;text-transform:uppercase;color:#6EE7D8;margin-bottom:4px}
 .c-prep .info{background:linear-gradient(transparent,#0B2A2C 34%)}
 .c-prep .info>*{grid-column:1}
+.pb-feats{margin:8px 0 2px;gap:6px;font-size:14px}
+.pb-feats li{color:#CFEFEA}
+.pb-feats li::before{background:#6EE7D8}
 
 /* =========================================================
    HEALTH — on-device pose tracking, rep ring, form score
@@ -342,6 +345,7 @@ footer a{text-decoration:none;border-bottom:1px solid var(--rule)}
   .featured .info{padding:4px 22px 24px}
   .fc-score{display:none}
   .pb-call{height:132px}
+  .c-prep{height:600px !important}
   .pb-q{font-size:13px;padding:10px 12px}
   .fc-svg{height:250px}
   footer{flex-direction:column}
@@ -360,7 +364,7 @@ footer a{text-decoration:none;border-bottom:1px solid var(--rule)}
 <header class="hero">
   <h1 aria-label="Ankur Zilpelwar"><span>Ankur</span><span>Zilpelwar</span></h1>
   <p class="lede">Software engineer in Toronto. I build and host small apps for things I need day to day.</p>
-  <p class="sub">Most of these apps were built by coding agents inside my own <a href="https://github.com/azilpelwar/agent-harness" target="_blank" rel="noopener noreferrer">agent harness</a>. I write the spec, make the product calls, review and deploy.</p>
+  <p class="sub">I write the spec, make the product calls, review and deploy. Coding agents do most of the typing.</p>
   <nav class="links" aria-label="Contact">
     <a class="hlink" href="https://github.com/azilpelwar" target="_blank" rel="noopener noreferrer">
       <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 .5a11.5 11.5 0 0 0-3.64 22.41c.58.1.79-.25.79-.56v-2c-3.2.7-3.88-1.37-3.88-1.37-.53-1.33-1.28-1.69-1.28-1.69-1.05-.71.08-.7.08-.7 1.16.08 1.77 1.19 1.77 1.19 1.03 1.77 2.7 1.26 3.36.96.1-.75.4-1.26.73-1.55-2.55-.29-5.24-1.28-5.24-5.68 0-1.26.45-2.28 1.19-3.09-.12-.29-.52-1.46.11-3.04 0 0 .97-.31 3.17 1.18a11 11 0 0 1 5.77 0c2.2-1.49 3.17-1.18 3.17-1.18.63 1.58.23 2.75.11 3.04.74.81 1.19 1.83 1.19 3.09 0 4.41-2.69 5.38-5.25 5.67.41.36.78 1.06.78 2.14v3.17c0 .31.21.67.8.56A11.5 11.5 0 0 0 12 .5Z"/></svg>GitHub</a>
@@ -432,7 +436,11 @@ footer a{text-decoration:none;border-bottom:1px solid var(--rule)}
     <div class="info">
       <div class="badges"><span class="badge soon">Coming soon</span><span class="badge agent">Agent-built</span></div>
       <h2>Prepboldly</h2>
-      <p>An AI interview coach: practise out loud with a video avatar that asks the questions and gives feedback on your answers.</p>
+      <p>An AI interview coach on video: practise answering out loud.</p>
+      <ul class="feats pb-feats">
+        <li>No judgement: practise as often as you like, in private</li>
+        <li>Clear feedback on what to improve in every answer</li>
+      </ul>
       <span class="domain">prepboldly.com</span>
     </div>
   </article>
